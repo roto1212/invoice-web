@@ -38,3 +38,15 @@ export function toSeoulDate(instant: Date): string {
 export function formatDate(date: string): string {
   return z.iso.date().parse(date).replaceAll('-', '.')
 }
+
+// 수량 표시. 소수 수량도 잘리지 않도록 최대 6자리까지 보여 준다.
+const quantityFormatter = new Intl.NumberFormat('ko-KR', {
+  maximumFractionDigits: 6,
+})
+
+export function formatQuantity(quantity: number): string {
+  if (!Number.isFinite(quantity)) {
+    throw new RangeError('수량은 유한한 숫자여야 합니다')
+  }
+  return quantityFormatter.format(quantity)
+}

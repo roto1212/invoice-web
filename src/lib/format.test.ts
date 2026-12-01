@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { formatDate, formatWon, toSeoulDate } from '@/lib/format'
+import {
+  formatDate,
+  formatQuantity,
+  formatWon,
+  toSeoulDate,
+} from '@/lib/format'
 
 describe('formatWon', () => {
   it.each([
@@ -38,4 +43,19 @@ describe('formatDate', () => {
       expect(() => formatDate(value)).toThrow()
     }
   )
+})
+
+describe('formatQuantity', () => {
+  it.each([
+    [1, '1'],
+    [1234, '1,234'],
+    [1.5, '1.5'],
+    [0.000001, '0.000001'],
+  ])('%s → %s', (quantity, expected) => {
+    expect(formatQuantity(quantity)).toBe(expected)
+  })
+
+  it.each([NaN, Infinity])('유한하지 않은 값 %s은 거부한다', quantity => {
+    expect(() => formatQuantity(quantity)).toThrow(RangeError)
+  })
 })

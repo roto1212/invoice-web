@@ -62,7 +62,7 @@ src/components/
 │   ├── container.tsx  # 컨테이너 래퍼
 │   ├── header.tsx     # 헤더
 │   └── footer.tsx     # 푸터
-├── quotes/            # 📄 견적서 전용 표시 컴포넌트 (배지, 금액, 접근 불가 안내)
+├── quotes/            # 📄 견적서 전용 표시 컴포넌트 (화면 조립, 헤더, 항목 표·카드, 합계, 배지, 접근 불가 안내)
 ├── providers/         # 🔧 Context 프로바이더
 │   └── theme-provider.tsx
 └── theme-toggle.tsx   # 🌓 테마 토글
@@ -91,7 +91,7 @@ src/lib/
 ├── utils.ts           # 🛠️ 공통 유틸리티 함수
 ├── env.ts             # 🔧 서버 전용 환경변수 검증 (server-only, getServerEnv)
 ├── company.ts         # 🏢 회사(발행처) 정보 상수
-├── format.ts          # 💱 원화·날짜 표시 형식 (화면·PDF 공용)
+├── format.ts          # 💱 원화·수량·날짜 표시 형식 (화면·PDF 공용)
 ├── notion/            # 🔌 Notion 연동 (서버 전용)
 │   ├── client.ts      # SDK 클라이언트
 │   ├── queries.ts     # 견적서·항목 조회
