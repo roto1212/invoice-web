@@ -5,9 +5,19 @@ import quoteFixture from '@/lib/notion/__fixtures__/quote-page.json'
 import { queryQuoteByToken, queryQuoteItems } from '@/lib/notion/queries'
 
 // 실제 Notion은 호출하지 않는다.
-const query = vi.hoisted(() => vi.fn())
+const { query, retrievePage, retrieveProperty } = vi.hoisted(() => ({
+  query: vi.fn(),
+  retrievePage: vi.fn(),
+  retrieveProperty: vi.fn(),
+}))
 vi.mock('@/lib/notion/client', () => ({
-  getNotionClient: () => ({ dataSources: { query } }),
+  getNotionClient: () => ({
+    dataSources: { query },
+    pages: {
+      retrieve: retrievePage,
+      properties: { retrieve: retrieveProperty },
+    },
+  }),
 }))
 vi.mock('@/lib/env', () => ({
   getServerEnv: () => ({
@@ -25,6 +35,8 @@ const page = (results: unknown[], nextCursor: string | null = null) => ({
 
 beforeEach(() => {
   query.mockReset()
+  retrievePage.mockReset()
+  retrieveProperty.mockReset()
   vi.restoreAllMocks()
 })
 
@@ -97,17 +109,84 @@ describe('queryQuoteByToken', () => {
   )
 })
 
+const itemOf = (id: string) => ({ ...quoteItemFixture, id })
+const quotePageWithRelation = (ids: string[], hasMore = false) => ({
+  properties: {
+    항목: {
+      id: 'relation-property-id',
+      type: 'relation',
+      relation: ids.map(id => ({ id })),
+      has_more: hasMore,
+    },
+  },
+})
+const relationList = (ids: string[], nextCursor: string | null = null) => ({
+  object: 'list',
+  results: ids.map(id => ({ type: 'relation', relation: { id } })),
+  has_more: nextCursor !== null,
+  next_cursor: nextCursor,
+})
+const idsOf = async (quoteId: string) =>
+  (await queryQuoteItems(quoteId)).map(item => item.id)
+
 describe('queryQuoteItems', () => {
   it('다음 커서가 없을 때까지 모두 모은다', async () => {
     query
-      .mockResolvedValueOnce(page([quoteItemFixture], 'cursor-2'))
-      .mockResolvedValueOnce(page([quoteItemFixture]))
+      .mockResolvedValueOnce(page([itemOf('a')], 'cursor-2'))
+      .mockResolvedValueOnce(page([itemOf('b')]))
+    retrievePage.mockResolvedValue(quotePageWithRelation(['a', 'b']))
 
-    await expect(queryQuoteItems('quote-page-id')).resolves.toHaveLength(2)
+    await expect(idsOf('quote-page-id')).resolves.toEqual(['a', 'b'])
     expect(query).toHaveBeenCalledTimes(2)
     expect(query.mock.calls[1]?.[0]).toMatchObject({
       start_cursor: 'cursor-2',
       filter: { property: '견적서', relation: { contains: 'quote-page-id' } },
     })
+  })
+
+  it('조회 순서와 관계없이 relation 순서로 정렬한다', async () => {
+    query.mockResolvedValue(page([itemOf('b'), itemOf('c'), itemOf('a')]))
+    retrievePage.mockResolvedValue(quotePageWithRelation(['a', 'b', 'c']))
+
+    await expect(idsOf('quote-page-id')).resolves.toEqual(['a', 'b', 'c'])
+    expect(retrieveProperty).not.toHaveBeenCalled()
+  })
+
+  it('relation에 더 있으면 속성 항목을 끝까지 읽어 정렬한다', async () => {
+    query.mockResolvedValue(page([itemOf('c'), itemOf('a'), itemOf('b')]))
+    retrievePage.mockResolvedValue(quotePageWithRelation(['a'], true))
+    retrieveProperty
+      .mockResolvedValueOnce(relationList(['a', 'b'], 'cursor-2'))
+      .mockResolvedValueOnce(relationList(['c']))
+
+    await expect(idsOf('quote-page-id')).resolves.toEqual(['a', 'b', 'c'])
+    expect(retrieveProperty.mock.calls.map(call => call[0])).toEqual([
+      {
+        page_id: 'quote-page-id',
+        property_id: 'relation-property-id',
+        page_size: 100,
+      },
+      {
+        page_id: 'quote-page-id',
+        property_id: 'relation-property-id',
+        page_size: 100,
+        start_cursor: 'cursor-2',
+      },
+    ])
+  })
+
+  it('relation에 없는 항목은 버리지 않고 뒤에 둔다', async () => {
+    query.mockResolvedValue(page([itemOf('x'), itemOf('a')]))
+    retrievePage.mockResolvedValue(quotePageWithRelation(['a']))
+
+    await expect(idsOf('quote-page-id')).resolves.toEqual(['a', 'x'])
+  })
+
+  it('relation 응답 형식이 다르면 실패한다', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+    query.mockResolvedValue(page([itemOf('a')]))
+    retrievePage.mockResolvedValue({ properties: {} })
+
+    await expect(queryQuoteItems('quote-page-id')).rejects.toThrow('매핑 실패')
   })
 })

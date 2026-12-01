@@ -7,6 +7,8 @@ import {
   mapQuoteItemPage,
   mapQuotePage,
   NotionMappingError,
+  readItemRelation,
+  readRelationItemList,
   readShareToken,
 } from '@/lib/notion/mapper'
 import {
@@ -64,18 +66,48 @@ export async function queryQuoteByToken(token: string): Promise<Quote | null> {
   })
 }
 
-// 견적서에 연결된 항목 전체. 100건을 넘으면 다음 페이지까지 모은다.
+// 견적서의 `항목` relation에 담긴 순서대로 항목 ID를 모은다.
+async function readItemOrder(quoteId: string): Promise<string[]> {
+  const { pages } = getNotionClient()
+  const relation = readItemRelation(await pages.retrieve({ page_id: quoteId }))
+  if (!relation.hasMore) return relation.itemIds
+
+  // 25개를 넘으면 속성 항목 조회로 처음부터 끝까지 다시 읽는다.
+  const itemIds: string[] = []
+  let cursor: string | null = null
+  do {
+    const response: unknown = await pages.properties.retrieve({
+      page_id: quoteId,
+      property_id: relation.propertyId,
+      page_size: 100,
+      ...(cursor && { start_cursor: cursor }),
+    })
+    const list = readRelationItemList(response)
+    itemIds.push(...list.itemIds)
+    cursor = list.nextCursor
+  } while (cursor)
+  return itemIds
+}
+
+// relation에 없는 항목은 빼지 않고 뒤에 둔다(누락은 금액 검증을 어긋나게 한다).
+function sortByOrder(items: QuoteItem[], itemIds: string[]): QuoteItem[] {
+  const positions = new Map(itemIds.map((id, index) => [id, index]))
+  const positionOf = (item: QuoteItem) =>
+    positions.get(item.id) ?? itemIds.length
+  return items.toSorted((a, b) => positionOf(a) - positionOf(b))
+}
+
+// 견적서에 연결된 항목 전체를 relation 순서로 돌려준다. 100건을 넘으면 다음 페이지까지 모은다.
 export async function queryQuoteItems(quoteId: string): Promise<QuoteItem[]> {
   return runQuery('queryQuoteItems', async () => {
-    const pages = await collectPaginatedAPI(
-      getNotionClient().dataSources.query,
-      {
+    const [pages, itemIds] = await Promise.all([
+      collectPaginatedAPI(getNotionClient().dataSources.query, {
         data_source_id: getServerEnv().NOTION_QUOTE_ITEMS_DATA_SOURCE_ID,
         filter: { property: '견적서', relation: { contains: quoteId } },
-        sorts: [{ timestamp: 'created_time', direction: 'ascending' }],
         page_size: 100,
-      }
-    )
-    return pages.map(mapQuoteItemPage)
+      }),
+      readItemOrder(quoteId),
+    ])
+    return sortByOrder(pages.map(mapQuoteItemPage), itemIds)
   })
 }

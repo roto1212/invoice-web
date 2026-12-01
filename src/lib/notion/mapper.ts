@@ -70,6 +70,28 @@ const shareTokenPageSchema = z.object({
   properties: z.object({ 공유토큰: richTextProperty }),
 })
 
+const relationRefSchema = z.object({ id: z.string() })
+
+const itemRelationPageSchema = z.object({
+  properties: z.object({
+    항목: z.object({
+      id: z.string(),
+      type: z.literal('relation'),
+      relation: z.array(relationRefSchema),
+      has_more: z.boolean(),
+    }),
+  }),
+})
+
+const relationItemListSchema = z.object({
+  object: z.literal('list'),
+  results: z.array(
+    z.object({ type: z.literal('relation'), relation: relationRefSchema })
+  ),
+  has_more: z.boolean(),
+  next_cursor: z.string().nullable(),
+})
+
 const quoteItemPageSchema = z.object({
   id: z.string(),
   properties: z.object({
@@ -120,6 +142,41 @@ export function readShareToken(page: unknown): string {
   const parsed = shareTokenPageSchema.safeParse(page)
   if (!parsed.success) throw new NotionMappingError('quote', parsed.error)
   return parsed.data.properties.공유토큰
+}
+
+// 견적서 페이지의 `항목` relation. 페이지 응답은 25개까지만 담고 hasMore로 알린다.
+export function readItemRelation(page: unknown): {
+  propertyId: string
+  itemIds: string[]
+  hasMore: boolean
+} {
+  const parsed = itemRelationPageSchema.safeParse(page)
+  if (!parsed.success) throw new NotionMappingError('quote', parsed.error)
+
+  const { id, relation, has_more } = parsed.data.properties.항목
+  return {
+    propertyId: id,
+    itemIds: relation.map(ref => ref.id),
+    hasMore: has_more,
+  }
+}
+
+// relation 속성 항목 조회의 한 페이지.
+export function readRelationItemList(response: unknown): {
+  itemIds: string[]
+  nextCursor: string | null
+} {
+  const parsed = relationItemListSchema.safeParse(response)
+  if (!parsed.success) throw new NotionMappingError('quote', parsed.error)
+
+  const { results, has_more, next_cursor } = parsed.data
+  if (has_more && !next_cursor) {
+    throw new Error('relation 다음 페이지의 커서가 없습니다')
+  }
+  return {
+    itemIds: results.map(result => result.relation.id),
+    nextCursor: has_more ? next_cursor : null,
+  }
 }
 
 export function mapQuoteItemPage(page: unknown): QuoteItem {
