@@ -1,0 +1,30 @@
+{
+  "object": "page",
+  "id": "item-page-id",
+  "properties": {
+    "항목명": {
+      "type": "title",
+      "title": [
+        {
+          "type": "text",
+          "plain_text": "예시 항목"
+        }
+      ]
+    },
+    "수량": {
+      "type": "number",
+      "number": 3
+    },
+    "단가": {
+      "type": "number",
+      "number": 111111
+    },
+    "금액": {
+      "type": "formula",
+      "formula": {
+        "type": "number",
+        "number": 333333
+      }
+    }
+  }
+}

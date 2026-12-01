@@ -90,6 +90,11 @@ src/lib/
 ├── utils.ts           # 🛠️ 공통 유틸리티 함수
 ├── env.ts             # 🔧 서버 전용 환경변수 검증 (server-only, getServerEnv)
 ├── company.ts         # 🏢 회사(발행처) 정보 상수
+├── notion/            # 🔌 Notion 연동 (서버 전용)
+│   ├── client.ts      # SDK 클라이언트
+│   ├── queries.ts     # 견적서·항목 조회
+│   ├── mapper.ts      # 응답 → 도메인 타입 (Zod)
+│   └── errors.ts      # 오류 분류 로깅
 └── quotes/            # 📄 견적서 도메인
     ├── types.ts       # 견적서·견적항목 Zod 스키마와 타입
     └── token.ts       # 공유토큰 형식 스키마

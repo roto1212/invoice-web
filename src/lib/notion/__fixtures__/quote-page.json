@@ -1,0 +1,81 @@
+{
+  "object": "page",
+  "id": "quote-page-id",
+  "properties": {
+    "견적번호": {
+      "type": "title",
+      "title": [
+        {
+          "type": "text",
+          "plain_text": "Q-TEST-001"
+        }
+      ]
+    },
+    "클라이언트명": {
+      "type": "rich_text",
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "예시 고객사"
+        }
+      ]
+    },
+    "상태": {
+      "type": "select",
+      "select": {
+        "name": "발송"
+      }
+    },
+    "발행일": {
+      "type": "date",
+      "date": {
+        "start": "2026-12-01",
+        "end": null,
+        "time_zone": null
+      }
+    },
+    "유효기간": {
+      "type": "date",
+      "date": {
+        "start": "2026-12-31",
+        "end": null,
+        "time_zone": null
+      }
+    },
+    "비고": {
+      "type": "rich_text",
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "첫 줄\n"
+        },
+        {
+          "type": "text",
+          "plain_text": "둘째 줄"
+        }
+      ]
+    },
+    "소계": {
+      "type": "rollup",
+      "rollup": {
+        "type": "number",
+        "number": 333333,
+        "function": "sum"
+      }
+    },
+    "세금": {
+      "type": "formula",
+      "formula": {
+        "type": "number",
+        "number": 33333
+      }
+    },
+    "합계": {
+      "type": "formula",
+      "formula": {
+        "type": "number",
+        "number": 366666
+      }
+    }
+  }
+}
