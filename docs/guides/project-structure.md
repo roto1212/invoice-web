@@ -62,6 +62,7 @@ src/components/
 │   ├── container.tsx  # 컨테이너 래퍼
 │   ├── header.tsx     # 헤더
 │   └── footer.tsx     # 푸터
+├── quotes/            # 📄 견적서 전용 표시 컴포넌트 (배지, 금액, 접근 불가 안내)
 ├── providers/         # 🔧 Context 프로바이더
 │   └── theme-provider.tsx
 └── theme-toggle.tsx   # 🌓 테마 토글
@@ -101,7 +102,8 @@ src/lib/
     ├── token.ts       # 공유토큰 형식 스키마
     ├── access.ts      # 접근 제어 진입점 (서버 전용)
     ├── validity.ts    # 유효기간 경과 판정
-    └── amounts.ts     # 금액 재계산 검증
+    ├── amounts.ts     # 금액 재계산 검증
+    └── fixtures.ts    # 화면·PDF 개발용 더미 데이터
 ```
 
 단위 테스트는 대상 파일 옆에 `*.test.ts`로 둔다(예: `src/lib/quotes/token.test.ts`). 설정은 루트의 `vitest.config.mts`, `vitest.setup.ts`에 있다.
