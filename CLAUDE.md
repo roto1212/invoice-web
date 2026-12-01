@@ -9,6 +9,7 @@
 - **Styling**: TailwindCSS v4 + shadcn/ui (new-york style)
 - **Forms**: React Hook Form + Zod + Server Actions
 - **UI Components**: Radix UI + Lucide Icons
+- **Testing**: Vitest (단위 테스트, `pnpm test`) + Playwright MCP (E2E)
 - **Development**: ESLint + Prettier + Husky + lint-staged
 
 ## 📚 개발 가이드

@@ -88,8 +88,14 @@ src/components/
 ```
 src/lib/
 ├── utils.ts           # 🛠️ 공통 유틸리티 함수
-└── env.ts             # 🔧 환경변수 검증
+├── env.ts             # 🔧 서버 전용 환경변수 검증 (server-only, getServerEnv)
+├── company.ts         # 🏢 회사(발행처) 정보 상수
+└── quotes/            # 📄 견적서 도메인
+    ├── types.ts       # 견적서·견적항목 Zod 스키마와 타입
+    └── token.ts       # 공유토큰 형식 스키마
 ```
+
+단위 테스트는 대상 파일 옆에 `*.test.ts`로 둔다(예: `src/lib/quotes/token.test.ts`). 설정은 루트의 `vitest.config.mts`, `vitest.setup.ts`에 있다.
 
 **📚 lib/ 폴더 확장 가이드:**
 

@@ -96,7 +96,7 @@
 | 폼            | React Hook Form + Zod + Server Actions (`docs/guides/forms-react-hook-form.md` 준수)              |
 | 토스트        | `sonner` (`@/components/ui/sonner`)                                                               |
 | 테마          | `next-themes` (`src/components/providers/theme-provider.tsx`)                                     |
-| 단위 테스트   | Vitest (`pnpm test` = `vitest run`, Task 002에서 도입)                                            |
+| 단위 테스트   | Vitest (`pnpm test` = `vitest run`, `pnpm check-all`에 포함, 테스트는 대상 옆 `*.test.ts`)        |
 | E2E           | Playwright MCP로 검증                                                                             |
 | 의존성 추가   | 보안 > 안정성 > 최신성 순으로 선택. 추가 전 사용자에게 사유를 알린다                              |
 
@@ -108,7 +108,7 @@
 2. 오픈 이슈 게이트가 미결정이면 **해당 Task를 시작하지 않고** 사용자에게 결정을 요청한다.
 3. `tasks/XXX-description.md`를 `000-sample.md` 형식으로 만든다. API/비즈니스 로직 Task는 "## 테스트 체크리스트"를 반드시 포함한다.
 4. 구현 후 각 단계마다 Task 파일의 체크박스를 갱신한다.
-5. 검증을 순서대로 실행한다: `pnpm check-all` → `pnpm build`(라우트 변경 시 필수) → `pnpm test`(Task 002 이후).
+5. 검증을 순서대로 실행한다: `pnpm check-all`(단위 테스트 포함) → `pnpm build`(라우트 변경 시 필수).
 6. API 연동·비즈니스 로직은 Playwright MCP로 E2E 테스트한다.
 7. 단계 완료 후 **멈추고 사용자의 추가 지시를 기다린다**.
 8. 완료 후 `/docs:update-roadmap`으로 ROADMAP을 갱신한다.
@@ -116,9 +116,8 @@
 ### 검증 명령
 
 ```bash
-pnpm check-all   # typecheck + lint + format:check
+pnpm check-all   # typecheck + lint + format:check + test
 pnpm build
-pnpm test        # Task 002 이후
 ```
 
 ## 핵심 파일 연동 표준
