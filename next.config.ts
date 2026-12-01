@@ -31,6 +31,21 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // 견적서 경로: 색인 차단 + 토큰이 Referer로 유출되지 않도록 차단.
+        // 같은 키는 뒤에 오는 규칙이 덮어쓴다.
+        source: '/quotes/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'no-referrer',
+          },
+        ],
+      },
     ]
   },
 }

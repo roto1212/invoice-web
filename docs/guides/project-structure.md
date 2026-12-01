@@ -5,9 +5,10 @@
 ## 🏗️ 전체 프로젝트 구조
 
 ```
-claude-nextjs-starters/
+invoice-web/
 ├── docs/                   # 📚 프로젝트 문서
 │   └── guides/            # 개발 가이드 모음
+├── tasks/                  # 📝 Task 명세 파일 (000-sample.md 형식)
 ├── public/                # 🌍 정적 파일 (이미지, 아이콘)
 ├── src/                   # 📦 소스 코드 루트
 │   ├── app/              # 🚀 Next.js App Router
@@ -26,14 +27,17 @@ claude-nextjs-starters/
 
 ```
 src/app/
-├── layout.tsx           # 🎨 루트 레이아웃 (전역 설정)
-├── page.tsx            # 🏠 홈페이지 (/)
-├── globals.css         # 🎨 전역 CSS 스타일
-├── favicon.ico         # 🔖 파비콘
-├── login/              # 🔐 로그인 페이지
-│   └── page.tsx
-└── signup/             # ✍️ 회원가입 페이지
-    └── page.tsx
+├── layout.tsx              # 🎨 루트 레이아웃 (헤더/푸터, 전역 metadata)
+├── page.tsx                # 🏠 안내 페이지 (/)
+├── globals.css             # 🎨 전역 CSS 스타일
+├── favicon.ico             # 🔖 파비콘
+└── quotes/
+    └── [token]/
+        ├── page.tsx        # 📄 견적서 보기 (noindex)
+        ├── loading.tsx     # ⏳ params 읽는 동안의 Suspense 폴백
+        ├── not-found.tsx   # 🚫 접근 불가 (모든 실패 사유 공통)
+        └── pdf/
+            └── route.ts    # 📥 PDF 다운로드 핸들러 (골격, 501)
 ```
 
 **🚀 App Router 규칙:**
@@ -58,17 +62,8 @@ src/components/
 │   ├── container.tsx  # 컨테이너 래퍼
 │   ├── header.tsx     # 헤더
 │   └── footer.tsx     # 푸터
-├── navigation/        # 🧭 네비게이션 컴포넌트
-│   ├── main-nav.tsx   # 메인 네비게이션
-│   └── mobile-nav.tsx # 모바일 네비게이션
-├── sections/          # 📄 페이지 섹션 컴포넌트
-│   ├── hero.tsx       # 히어로 섹션
-│   ├── features.tsx   # 기능 소개
-│   └── cta.tsx        # Call-to-Action
 ├── providers/         # 🔧 Context 프로바이더
 │   └── theme-provider.tsx
-├── login-form.tsx     # 🔐 로그인 폼
-├── signup-form.tsx    # ✍️ 회원가입 폼
 └── theme-toggle.tsx   # 🌓 테마 토글
 ```
 
@@ -84,20 +79,9 @@ src/components/
    - 공통 헤더/푸터
    - 컨테이너 래퍼
 
-3. **navigation/**: 네비게이션 관련 컴포넌트
-   - 메뉴, 브레드크럼
-   - 페이지네이션
-   - 사이드바
-
-4. **sections/**: 특정 페이지 섹션을 위한 컴포넌트
-   - 홈페이지 섹션들
-   - 랜딩 페이지 블록
-   - 마케팅 컴포넌트
-
-5. **providers/**: React Context 프로바이더
+3. **providers/**: React Context 프로바이더
    - 전역 상태 관리
    - 테마 관리
-   - 인증 상태
 
 ### src/lib/ - 유틸리티 및 설정
 

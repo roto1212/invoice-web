@@ -1,16 +1,13 @@
 import { Container } from './container'
 
+// 최소 푸터. 인쇄 시에는 숨긴다(F011).
 export function Footer() {
   return (
-    <footer className="border-t">
-      <Container>
-        <div className="py-8">
-          <div className="text-center">
-            <p className="text-muted-foreground text-sm">
-              © 2024 NextJS Starter. 모든 권리 보유.
-            </p>
-          </div>
-        </div>
+    <footer className="border-t print:hidden">
+      <Container size="md">
+        <p className="text-muted-foreground py-6 text-center text-sm">
+          견적서 뷰어
+        </p>
       </Container>
     </footer>
   )
