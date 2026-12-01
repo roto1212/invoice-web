@@ -90,6 +90,7 @@ src/lib/
 ├── utils.ts           # 🛠️ 공통 유틸리티 함수
 ├── env.ts             # 🔧 서버 전용 환경변수 검증 (server-only, getServerEnv)
 ├── company.ts         # 🏢 회사(발행처) 정보 상수
+├── format.ts          # 💱 원화·날짜 표시 형식 (화면·PDF 공용)
 ├── notion/            # 🔌 Notion 연동 (서버 전용)
 │   ├── client.ts      # SDK 클라이언트
 │   ├── queries.ts     # 견적서·항목 조회
@@ -98,7 +99,9 @@ src/lib/
 └── quotes/            # 📄 견적서 도메인
     ├── types.ts       # 견적서·견적항목 Zod 스키마와 타입
     ├── token.ts       # 공유토큰 형식 스키마
-    └── access.ts      # 접근 제어 진입점 (서버 전용)
+    ├── access.ts      # 접근 제어 진입점 (서버 전용)
+    ├── validity.ts    # 유효기간 경과 판정
+    └── amounts.ts     # 금액 재계산 검증
 ```
 
 단위 테스트는 대상 파일 옆에 `*.test.ts`로 둔다(예: `src/lib/quotes/token.test.ts`). 설정은 루트의 `vitest.config.mts`, `vitest.setup.ts`에 있다.
