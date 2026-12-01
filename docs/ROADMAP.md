@@ -190,7 +190,7 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
   - 25개 초과 relation 확인: 32행 견적서도 항목 누락 없이 조회됐고 `소계`·`세금`·`합계`가 서버 재계산 값과 일치(확인 범위는 32행까지)
   - 테스트 데이터: 발송, 확정, 작성중, 취소, 유효기간 경과·당일, 항목 32행, 비고 없음, 세금 절사(소계 333,333 → 세금 33,333) 케이스 생성 완료(Q-2026-001~007)
   - 변경 사항: `@notionhq/client` 5.31.1, `src/lib/notion/`(client, queries, mapper, errors)와 단위 테스트 추가. 상세는 `tasks/003-notion-server-client.md`
-  - **미해결 — 항목 표시 순서**: `created_time` 정렬로는 입력 순서가 보장되지 않음(32행에서 뒤섞임 확인). Task 006 전에 정렬 기준 확정 필요
+  - **결정(2026-12-01) — 항목 표시 순서**: 견적서의 `항목` relation 순서를 사용(`created_time` 정렬은 32행에서 뒤섞임). Notion MCP 조회에서 Q-2026-007의 relation이 입력 순서(01~32)와 같음을 확인. 코드 반영은 Task 006 전에 하며, 페이지 응답의 relation은 25개까지라 속성 항목 조회(`pages.properties.retrieve`) 페이지네이션이 필요. 공개 API 응답 순서와 Notion 화면에서 순서를 바꾼 경우의 반영은 미검증
   - `pnpm add @notionhq/client`, `src/lib/notion/client.ts`(서버 전용) 작성. 사용하는 SDK 버전의 조회 API(databases/data sources)를 context7로 확인 후 적용
   - 조회 함수 골격: `queryQuoteByToken(token)`(공유토큰 일치 + 상태 필터를 Notion 쿼리 조건으로), `queryQuoteItems(quoteId)`(관계 필터, 100건 초과 시 페이지네이션)
   - 응답 매퍼: Notion 속성(제목, rich_text, select, date, number, rollup, formula)을 Zod로 파싱해 `Quote`/`QuoteItem`으로 변환. 파싱 실패는 예외로 던지고 내부 로그에만 상세 기록
