@@ -3,8 +3,8 @@
 운영자가 Notion에 작성한 견적서를 클라이언트가 로그인 없이 토큰 URL로 확인하고 PDF로 내려받게 하는 서비스입니다.
 
 **📅 최종 업데이트**: 2026-12-01
-**📄 문서 버전**: v1.6 (근거 문서: `docs/PRD.md`, v1.5 대비 Task 001 완료 반영)
-**📊 진행 상황**: Phase 1 완료, Phase 2 대기 중 (1/15 Tasks 완료)
+**📄 문서 버전**: v1.7 (근거 문서: `docs/PRD.md`, v1.6 대비 Task 002 완료 반영)
+**📊 진행 상황**: Phase 2 진행 중 (2/15 Tasks 완료)
 
 ## 개요
 
@@ -166,22 +166,23 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
 **목표**: 화면·PDF·조회 계층이 함께 쓰는 타입, 환경변수, 단위 테스트 환경, Notion 클라이언트, 접근 제어·유효기간 판정·포맷·금액 유틸, 공통 UI를 한 번만 만들어 둡니다.
 **선결 이슈**: #1 부가세 처리(결정 완료), #2 토큰 유효 정책(Task 004 전), #3 회사 정보 관리 방식(Task 002는 자리만 마련, 결정은 Task 007 전)
 
-- **Task 002: 도메인 타입, 환경변수 스키마, 회사 정보 상수 정의 및 Vitest 도입**
+- **Task 002: 도메인 타입, 환경변수 스키마, 회사 정보 상수 정의 및 Vitest 도입** ✅ - 완료 (2026-12-01, 커밋 `797376b`)
   - 관련 기능: F001, F002, F003, F004
   - 도메인 타입: `src/lib/quotes/types.ts`에 `Quote`, `QuoteItem`, `QuoteStatus`(작성중/발송/확정/취소), `QuoteView`(화면/PDF 공용 표시 모델), `QuoteLookupResult`(`ok` | `unavailable` 판별 유니온)
-  - Zod 스키마: 토큰 형식(예: `^[A-Za-z0-9_-]{32,128}$`), Notion 페이지 속성 파싱 스키마(견적서/견적항목)
+  - Zod 스키마: 토큰 형식(`^[A-Za-z0-9_-]{32,128}$`), 견적서/견적항목 도메인 스키마. Notion 페이지 속성을 이 스키마로 변환하는 매퍼는 Task 003
   - 환경변수: `src/lib/env.ts`에 `NOTION_API_KEY`, `NOTION_QUOTES_DATA_SOURCE_ID`, `NOTION_QUOTE_ITEMS_DATA_SOURCE_ID`, 캐시 만료 설정값 추가. 서버 전용 모듈로 분리(`import 'server-only'`)해 클라이언트 번들 유입 차단
   - `.env.example` 작성(키 이름만, 값 비움) 및 커밋. `.env.local`은 커밋 금지 재확인
   - 회사 정보 상수 자리 마련(`src/lib/company.ts`: 상호, 연락처, 계좌 등 키 구조만 정의, 값은 오픈 이슈 #3 결과 반영)
   - Vitest 도입(이 Task에 두는 이유: 첫 단위 테스트 대상인 토큰 형식 Zod 스키마가 여기서 생기고, Phase 1에는 테스트할 로직이 없어 빈 러너만 남기 때문)
     - `pnpm add -D vitest`, `package.json`에 `"test": "vitest run"` 추가(감시 모드가 필요하면 `"test:watch": "vitest"`)
-    - `vitest.config.ts`: `@/` → `./src` 경로 별칭 반영(`resolve.alias` 또는 Next 공식 예제의 `vite-tsconfig-paths` 중 이 Task에서 확정), 서버 모듈 위주이므로 `test.environment: 'node'`, 테스트 파일은 `src/**/*.test.ts`로 소스 옆에 배치
+    - `vitest.config.mts`: `@/` → `./src` 경로 별칭은 `resolve.alias`로 반영(추가 의존성 없음, `.ts`는 ESM 경고가 나서 `.mts` 사용), 서버 모듈 위주이므로 `test.environment: 'node'`, 테스트 파일은 `src/**/*.test.ts`로 소스 옆에 배치
     - 서버 전용 모듈 처리: Vitest에는 Next의 `react-server` 조건이 없어 `import 'server-only'`가 있는 모듈을 그대로 import하면 에러가 남. `vitest.setup.ts`에서 `vi.mock('server-only', () => ({}))`로 무력화하고 `setupFiles`에 등록(Next 공식 `with-vitest` 예제 방식)
     - `next/cache`(`cacheTag`/`cacheLife`)를 import하는 모듈을 테스트할 때는 해당 함수를 `vi.mock`으로 대체하고, `'use cache'` 동작 자체는 단위 테스트 대상에서 제외(Playwright MCP로 검증)
     - 테스트 코드는 `vi.stubEnv`로 환경변수를 주입하고 실제 Notion 키를 쓰지 않음
-    - `check-all` 스크립트에 `pnpm test`를 포함할지 이 Task에서 확정(포함하지 않으면 워크플로우대로 `pnpm test`를 따로 실행)
+    - `check-all` 스크립트에 `pnpm test` 포함(확정)
   - 단위 테스트: 토큰 형식 Zod 스키마(정상, 31자, 129자, 허용 외 문자, 공백·URL 인코딩 문자)
   - 완료 기준: 타입만으로 화면·PDF·조회 계층이 공유할 인터페이스가 확정되고 `pnpm check-all`, `pnpm test` 통과
+  - 변경 사항 요약: Vitest 5.1.1 도입, `server-only` 패키지는 Next.js가 내부 처리하므로 설치하지 않고 테스트에서만 모킹. 환경변수는 `getServerEnv()` 첫 호출 시 검증하며 실패 시 키 이름만 에러에 담음. 미사용 스타터 키(`NODE_ENV`, `VERCEL_URL`, `NEXT_PUBLIC_APP_URL`) 제거. `next/cache` 모킹은 Task 008에서 테스트 파일 단위로 추가. 단위 테스트 14개(토큰, 환경변수)
 
 - **Task 003: Notion DB 구성 및 서버 전용 클라이언트 연동**
   - 관련 기능: F001, F002, F010
@@ -238,7 +239,7 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
 **Phase 2 완료 조건**
 
 - 도메인 타입, Zod 스키마, 서버 전용 환경변수 모듈, 회사 정보 상수 자리가 확정
-- Vitest 설정(`vitest.config.ts`, `server-only` 모킹, `@/` 별칭)과 `pnpm test` 스크립트 준비 완료
+- Vitest 설정(`vitest.config.mts`, `server-only` 모킹, `@/` 별칭)과 `pnpm test` 스크립트 준비 완료
 - Notion 테스트 데이터가 서버에서 타입대로 조회됨
 - `access.ts`, `validity.ts`, 포맷·금액 재계산 유틸, 공통 UI 컴포넌트, fixtures 준비 완료
 - 오픈 이슈 #1, #2 결정 반영
