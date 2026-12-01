@@ -12,24 +12,24 @@
 
 ### 디렉토리 규칙
 
-| 경로                      | 용도                                  | 규칙                                                     |
-| ------------------------- | ------------------------------------- | -------------------------------------------------------- |
-| `src/app/`                | 라우트, 레이아웃, Route Handler       | 파일명은 App Router 규약(`page.tsx`, `layout.tsx` 등)    |
-| `src/components/ui/`      | shadcn/ui 컴포넌트                    | **직접 수정 최소화**, 추가는 CLI로만                     |
-| `src/components/layout/`  | 레이아웃 컴포넌트                     | 비즈니스 로직 금지                                       |
-| `src/components/{domain}` | 도메인 컴포넌트(견적서 등)            | 파일명 kebab-case                                        |
-| `src/lib/`                | 유틸·환경변수·서버 모듈               | `env.ts`(Zod 환경변수), `utils.ts`(`cn`)                 |
-| `docs/`                   | PRD, ROADMAP, 가이드                  | 구현 변경 시 관련 문서 동기화                            |
-| `tasks/`                  | Task 명세 파일 (`XXX-description.md`) | Task 001에서 생성 예정, 형식은 `000-sample.md`를 따른다  |
+| 경로                      | 용도                                  | 규칙                                                    |
+| ------------------------- | ------------------------------------- | ------------------------------------------------------- |
+| `src/app/`                | 라우트, 레이아웃, Route Handler       | 파일명은 App Router 규약(`page.tsx`, `layout.tsx` 등)   |
+| `src/components/ui/`      | shadcn/ui 컴포넌트                    | **직접 수정 최소화**, 추가는 CLI로만                    |
+| `src/components/layout/`  | 레이아웃 컴포넌트                     | 비즈니스 로직 금지                                      |
+| `src/components/{domain}` | 도메인 컴포넌트(견적서 등)            | 파일명 kebab-case                                       |
+| `src/lib/`                | 유틸·환경변수·서버 모듈               | `env.ts`(Zod 환경변수), `utils.ts`(`cn`)                |
+| `docs/`                   | PRD, ROADMAP, 가이드                  | 구현 변경 시 관련 문서 동기화                           |
+| `tasks/`                  | Task 명세 파일 (`XXX-description.md`) | Task 001에서 생성 예정, 형식은 `000-sample.md`를 따른다 |
 
 ### 계획된 라우트 (ROADMAP 기준)
 
-| 경로                  | 파일                                           | 비고                              |
-| --------------------- | ---------------------------------------------- | --------------------------------- |
-| `/`                   | `src/app/page.tsx`                             | 정적 안내 페이지                  |
-| `/quotes/[token]`     | `src/app/quotes/[token]/page.tsx`              | noindex, Suspense 스트리밍        |
-| 접근 불가             | `src/app/quotes/[token]/not-found.tsx`         | `notFound()`로 처리               |
-| `/quotes/[token]/pdf` | `src/app/quotes/[token]/pdf/route.ts`          | Node 런타임, `Cache-Control: no-store` |
+| 경로                  | 파일                                   | 비고                                   |
+| --------------------- | -------------------------------------- | -------------------------------------- |
+| `/`                   | `src/app/page.tsx`                     | 정적 안내 페이지                       |
+| `/quotes/[token]`     | `src/app/quotes/[token]/page.tsx`      | noindex, Suspense 스트리밍             |
+| 접근 불가             | `src/app/quotes/[token]/not-found.tsx` | `notFound()`로 처리                    |
+| `/quotes/[token]/pdf` | `src/app/quotes/[token]/pdf/route.ts`  | Node 런타임, `Cache-Control: no-store` |
 
 ## 코드 표준
 
@@ -48,10 +48,10 @@
 - 클래스 정렬은 `prettier-plugin-tailwindcss`가 처리한다. 수동 정렬 금지.
 - 사용자 전역 지침의 "4 spaces"는 이 프로젝트에 적용하지 않는다. **프로젝트 `.prettierrc`가 우선**한다.
 
-| 해야 함                                | 하지 말아야 함                       |
-| -------------------------------------- | ------------------------------------ |
-| `const a = 1` (세미콜론 없음, 작은따옴표 `'`) | `const a = 1;` / `"문자열"`          |
-| `import { cn } from '@/lib/utils'`     | `import { cn } from '../../lib/utils'` |
+| 해야 함                                       | 하지 말아야 함                         |
+| --------------------------------------------- | -------------------------------------- |
+| `const a = 1` (세미콜론 없음, 작은따옴표 `'`) | `const a = 1;` / `"문자열"`            |
+| `import { cn } from '@/lib/utils'`            | `import { cn } from '../../lib/utils'` |
 
 ### 스타일링
 
@@ -76,7 +76,7 @@
 - Notion API 키 등 비밀 값은 서버 환경변수로만 읽는다. `NEXT_PUBLIC_` 접두사 **금지**.
 - 환경변수는 `src/lib/env.ts`의 Zod 스키마에 먼저 추가한 뒤 사용한다. `process.env`를 다른 파일에서 직접 읽지 않는다.
 - 토큰 검증·공개 상태 판정은 서버 모듈(`access.ts`)에서만 수행한다. 클라이언트 컴포넌트에서 판정하지 않는다.
-- 토큰 오류, 미공개, 만료 등 **모든 실패는 동일한 응답**(`notFound()`)으로 처리한다. 실패 사유를 응답에 노출하지 않는다.
+- 토큰 오류, 미공개, 금액 불일치 등 **모든 실패는 동일한 응답**(`notFound()`)으로 처리한다. 실패 사유를 응답에 노출하지 않는다. 유효기간 경과는 실패가 아니며, 견적서를 보여주고 만료 배지를 표시한다(PDF 다운로드 유지).
 - 토큰을 로그, 에러 메시지, 리다이렉트 쿼리에 남기지 않는다.
 - 평문 비밀번호·키가 코드에서 발견되면 즉시 사용자에게 경고한다.
 
@@ -88,17 +88,17 @@
 
 ## 프레임워크/라이브러리 사용 표준
 
-| 대상             | 규칙                                                                                         |
-| ---------------- | -------------------------------------------------------------------------------------------- |
-| 패키지 매니저    | **pnpm만 사용**. `npm`/`yarn` 명령, `package-lock.json`/`yarn.lock` 생성 금지                |
-| shadcn/ui        | `pnpm dlx shadcn@latest add <name>`로만 추가. `components.json`(new-york, `@/components/ui`) 유지 |
-| 아이콘           | `lucide-react`                                                                               |
-| 폼               | React Hook Form + Zod + Server Actions (`docs/guides/forms-react-hook-form.md` 준수)         |
-| 토스트           | `sonner` (`@/components/ui/sonner`)                                                          |
-| 테마             | `next-themes` (`src/components/providers/theme-provider.tsx`)                                |
-| 단위 테스트      | Vitest (`pnpm test` = `vitest run`, Task 002에서 도입)                                       |
-| E2E              | Playwright MCP로 검증                                                                        |
-| 의존성 추가      | 보안 > 안정성 > 최신성 순으로 선택. 추가 전 사용자에게 사유를 알린다                         |
+| 대상          | 규칙                                                                                              |
+| ------------- | ------------------------------------------------------------------------------------------------- |
+| 패키지 매니저 | **pnpm만 사용**. `npm`/`yarn` 명령, `package-lock.json`/`yarn.lock` 생성 금지                     |
+| shadcn/ui     | `pnpm dlx shadcn@latest add <name>`로만 추가. `components.json`(new-york, `@/components/ui`) 유지 |
+| 아이콘        | `lucide-react`                                                                                    |
+| 폼            | React Hook Form + Zod + Server Actions (`docs/guides/forms-react-hook-form.md` 준수)              |
+| 토스트        | `sonner` (`@/components/ui/sonner`)                                                               |
+| 테마          | `next-themes` (`src/components/providers/theme-provider.tsx`)                                     |
+| 단위 테스트   | Vitest (`pnpm test` = `vitest run`, Task 002에서 도입)                                            |
+| E2E           | Playwright MCP로 검증                                                                             |
+| 의존성 추가   | 보안 > 안정성 > 최신성 순으로 선택. 추가 전 사용자에게 사유를 알린다                              |
 
 ## 워크플로우 표준
 
@@ -123,15 +123,15 @@ pnpm test        # Task 002 이후
 
 ## 핵심 파일 연동 표준
 
-| 변경 대상                          | 함께 수정해야 하는 파일                                                         |
-| ---------------------------------- | ------------------------------------------------------------------------------- |
-| 환경변수 추가                      | `src/lib/env.ts`(Zod 스키마 + `parse` 입력), 배포 환경 문서                     |
-| 라우트 추가/이동                   | `docs/ROADMAP.md` 라우트 표, `docs/guides/project-structure.md`, `pnpm build` 확인 |
-| 새 shadcn 컴포넌트 추가            | `src/components/ui/`(CLI 생성), `package.json`/`pnpm-lock.yaml`(자동 변경)      |
-| Notion 스키마(속성) 변경           | Zod 스키마·타입 파일, fixtures, `docs/PRD.md` 데이터 모델                       |
-| 완료된 Task                        | `tasks/XXX-*.md` 체크박스, `docs/ROADMAP.md` 진행 상황 라인·✅ 표시              |
-| 스타터 잔재 삭제(Task 001)         | `src/app/layout.tsx` metadata(제목·설명), `docs/guides/project-structure.md`    |
-| 의존성 추가/삭제                   | `package.json`, `pnpm-lock.yaml`, `CLAUDE.md` 기술 스택(해당 시)                |
+| 변경 대상                  | 함께 수정해야 하는 파일                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| 환경변수 추가              | `src/lib/env.ts`(Zod 스키마 + `parse` 입력), 배포 환경 문서                        |
+| 라우트 추가/이동           | `docs/ROADMAP.md` 라우트 표, `docs/guides/project-structure.md`, `pnpm build` 확인 |
+| 새 shadcn 컴포넌트 추가    | `src/components/ui/`(CLI 생성), `package.json`/`pnpm-lock.yaml`(자동 변경)         |
+| Notion 스키마(속성) 변경   | Zod 스키마·타입 파일, fixtures, `docs/PRD.md` 데이터 모델                          |
+| 완료된 Task                | `tasks/XXX-*.md` 체크박스, `docs/ROADMAP.md` 진행 상황 라인·✅ 표시                |
+| 스타터 잔재 삭제(Task 001) | `src/app/layout.tsx` metadata(제목·설명), `docs/guides/project-structure.md`       |
+| 의존성 추가/삭제           | `package.json`, `pnpm-lock.yaml`, `CLAUDE.md` 기술 스택(해당 시)                   |
 
 ## AI 의사결정 표준
 
