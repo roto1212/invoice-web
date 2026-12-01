@@ -3,8 +3,8 @@
 운영자가 Notion에 작성한 견적서를 클라이언트가 로그인 없이 토큰 URL로 확인하고 PDF로 내려받게 하는 서비스입니다.
 
 **📅 최종 업데이트**: 2026-12-01
-**📄 문서 버전**: v1.5 (근거 문서: `docs/PRD.md`, v1.4 대비 금액 불일치 처리 정책과 환경변수 이름 확정)
-**📊 진행 상황**: Phase 1 대기 중 (0/15 Tasks 완료)
+**📄 문서 버전**: v1.6 (근거 문서: `docs/PRD.md`, v1.5 대비 Task 001 완료 반영)
+**📊 진행 상황**: Phase 1 완료, Phase 2 대기 중 (1/15 Tasks 완료)
 
 ## 개요
 
@@ -130,12 +130,12 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
 
 ## 개발 단계
 
-### Phase 1: 프로젝트 골격
+### Phase 1: 프로젝트 골격 ✅
 
 **목표**: 스타터 템플릿을 견적서 뷰어 구조로 정리하고, 라우트·레이아웃·보안 헤더 골격과 작업 관리 디렉토리를 먼저 갖춥니다.
 **선결 이슈**: 없음 (#4-a 배포 환경은 외부망으로 결정 완료)
 
-- **Task 001: 스타터 정리 및 라우트 골격 구축** - 우선순위
+- **Task 001: 스타터 정리 및 라우트 골격 구축** ✅ - 완료 (2026-12-01, 커밋 `7ae32cb`)
   - 관련 기능: F001, F002, F012 (구조)
   - 스타터 예제 제거: `src/app/login`, `src/app/signup`, `login-form.tsx`, `signup-form.tsx`, `components/sections/*`, 헤더 내비게이션 메뉴(PRD: 헤더는 로고 텍스트만)
   - 빈 라우트 생성: `src/app/page.tsx`(안내), `src/app/quotes/[token]/page.tsx`, `src/app/quotes/[token]/not-found.tsx`, `src/app/quotes/[token]/loading.tsx` 또는 Suspense 경계, `src/app/quotes/[token]/pdf/route.ts`(빈 핸들러)
@@ -144,20 +144,21 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
   - Route 타입 확인: 동적 경로 링크/리다이렉트가 있으면 `Route` 타입으로 작성
   - `/tasks` 디렉토리와 `000-sample.md` 생성
   - 완료 기준: 세 경로가 빈 화면으로 렌더링되고 `pnpm check-all`, `pnpm build` 통과
+  - 변경 사항 요약: 스타터 예제와 `components/navigation/*`(헤더 메뉴, `/login` 링크 포함)를 삭제하고 헤더의 ThemeToggle을 제거(테마는 시스템 설정 따름). 로딩은 `loading.tsx`로 처리. PDF 핸들러는 501 + `Cache-Control: no-store` 골격. `export const runtime`은 `cacheComponents`와 호환되지 않아 쓰지 않고 기본 Node 런타임 사용. `tasks/000-sample.md` 생성, `docs/guides/project-structure.md` 동기화
 
 **Phase 1 테스트 체크리스트 (Playwright MCP)**
 
-- `/`, `/quotes/{임의 토큰}`이 빈 화면으로 렌더링되고, 삭제한 `/login`, `/signup`은 404
-- `/quotes/{임의 토큰}` 응답에 `X-Robots-Tag: noindex, nofollow`, `Referrer-Policy: no-referrer` 헤더와 `robots` noindex 메타 존재
-- 헤더에 로고 텍스트만 있고 내비게이션 메뉴가 없음
+- ✅ `/`, `/quotes/{임의 토큰}`이 빈 화면으로 렌더링되고, 삭제한 `/login`, `/signup`은 404
+- ✅ `/quotes/{임의 토큰}` 응답에 `X-Robots-Tag: noindex, nofollow`, `Referrer-Policy: no-referrer` 헤더와 `robots` noindex 메타 존재
+- ✅ 헤더에 로고 텍스트만 있고 내비게이션 메뉴가 없음
 
 **Phase 1 완료 조건**
 
-- 스타터 예제 코드가 제거되고 3개 페이지 + PDF 핸들러 경로가 존재
-- 견적서 경로 noindex·`Referrer-Policy` 헤더 골격 적용
-- `/tasks` 디렉토리와 `000-sample.md` 생성
-- `pnpm check-all` 통과
-- `pnpm build` 통과
+- ✅ 스타터 예제 코드가 제거되고 3개 페이지 + PDF 핸들러 경로가 존재
+- ✅ 견적서 경로 noindex·`Referrer-Policy` 헤더 골격 적용
+- ✅ `/tasks` 디렉토리와 `000-sample.md` 생성
+- ✅ `pnpm check-all` 통과
+- ✅ `pnpm build` 통과
 - (Vitest는 Task 002에서 도입하므로 `pnpm test`는 Phase 2부터 완료 조건에 포함)
 
 ### Phase 2: 공통 모듈
