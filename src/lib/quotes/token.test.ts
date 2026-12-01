@@ -5,7 +5,7 @@ const isValid = (token: string) => shareTokenSchema.safeParse(token).success
 
 describe('shareTokenSchema', () => {
   it('base64url 문자로 된 32~128자 토큰을 허용한다', () => {
-    expect(isValid('IFGemDJR1Ypfnr8VwH2jSfW_z_wIpZP3levOE0YYbjk')).toBe(true)
+    expect(isValid('Ab3_-'.repeat(9))).toBe(true)
     expect(isValid('a'.repeat(32))).toBe(true)
     expect(isValid('a'.repeat(128))).toBe(true)
     expect(isValid('-_'.repeat(16))).toBe(true)
