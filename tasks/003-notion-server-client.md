@@ -64,6 +64,8 @@
 
 ## 후속 작업
 
+> 아래 항목은 Task 006에서 반영했다.
+
 - **항목 표시 순서(결정: relation 순서 사용)**: `created_time` 오름차순 정렬은 32행에서 입력 순서와 다르게 나왔다. 견적서의 `항목` relation 순서를 기준으로 정렬하도록 Task 006 전에 `queryQuoteItems`를 고친다. relation은 `pages.properties.retrieve`로 끝까지 읽어야 한다(페이지 응답은 25개까지). Notion MCP 조회에서는 32행의 relation 순서가 입력 순서와 같았고, 공개 API 응답 순서는 구현할 때 확인한다.
 
 ## 변경 사항 요약

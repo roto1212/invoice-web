@@ -3,8 +3,8 @@
 운영자가 Notion에 작성한 견적서를 클라이언트가 로그인 없이 토큰 URL로 확인하고 PDF로 내려받게 하는 서비스입니다.
 
 **📅 최종 업데이트**: 2026-12-01
-**📄 문서 버전**: v1.10 (근거 문서: `docs/PRD.md`, v1.9 대비 Task 005 완료 반영)
-**📊 진행 상황**: Phase 2 진행 중 (5/15 Tasks 완료)
+**📄 문서 버전**: v1.11 (근거 문서: `docs/PRD.md`, v1.10 대비 Task 006과 Phase 2 완료 반영)
+**📊 진행 상황**: Phase 2 완료 (6/15 Tasks 완료)
 
 ## 개요
 
@@ -161,7 +161,7 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
 - ✅ `pnpm build` 통과
 - (Vitest는 Task 002에서 도입하므로 `pnpm test`는 Phase 2부터 완료 조건에 포함)
 
-### Phase 2: 공통 모듈
+### Phase 2: 공통 모듈 ✅
 
 **목표**: 화면·PDF·조회 계층이 함께 쓰는 타입, 환경변수, 단위 테스트 환경, Notion 클라이언트, 접근 제어·유효기간 판정·포맷·금액 유틸, 공통 UI를 한 번만 만들어 둡니다.
 **선결 이슈**: #1 부가세 처리(결정 완료), #2 토큰 유효 정책(결정 완료), #3 회사 정보 관리 방식(Task 002는 자리만 마련, 결정은 Task 007 전)
@@ -190,7 +190,7 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
   - 25개 초과 relation 확인: 32행 견적서도 항목 누락 없이 조회됐고 `소계`·`세금`·`합계`가 서버 재계산 값과 일치(확인 범위는 32행까지)
   - 테스트 데이터: 발송, 확정, 작성중, 취소, 유효기간 경과·당일, 항목 32행, 비고 없음, 세금 절사(소계 333,333 → 세금 33,333) 케이스 생성 완료(Q-2026-001~007)
   - 변경 사항: `@notionhq/client` 5.31.1, `src/lib/notion/`(client, queries, mapper, errors)와 단위 테스트 추가. 상세는 `tasks/003-notion-server-client.md`
-  - **결정(2026-12-01) — 항목 표시 순서**: 견적서의 `항목` relation 순서를 사용(`created_time` 정렬은 32행에서 뒤섞임). Notion MCP 조회에서 Q-2026-007의 relation이 입력 순서(01~32)와 같음을 확인. 코드 반영은 Task 006 전에 하며, 페이지 응답의 relation은 25개까지라 속성 항목 조회(`pages.properties.retrieve`) 페이지네이션이 필요. 공개 API 응답 순서와 Notion 화면에서 순서를 바꾼 경우의 반영은 미검증
+  - **결정(2026-12-01) — 항목 표시 순서**: 견적서의 `항목` relation 순서를 사용(`created_time` 정렬은 32행에서 뒤섞임). Task 006에서 반영했고, 25개 초과는 `pages.properties.retrieve` 페이지네이션으로 읽음. 공개 API 실조회에서 32행이 입력 순서(01~32)와 같음을 확인. Notion 화면에서 순서를 바꾼 경우의 반영은 미검증
   - `pnpm add @notionhq/client`, `src/lib/notion/client.ts`(서버 전용) 작성. 사용하는 SDK 버전의 조회 API(databases/data sources)를 context7로 확인 후 적용
   - 조회 함수 골격: `queryQuoteByToken(token)`(공유토큰 일치 + 상태 필터를 Notion 쿼리 조건으로), `queryQuoteItems(quoteId)`(관계 필터, 100건 초과 시 페이지네이션)
   - 응답 매퍼: Notion 속성(제목, rich_text, select, date, number, rollup, formula)을 Zod로 파싱해 `Quote`/`QuoteItem`으로 변환. 파싱 실패는 예외로 던지고 내부 로그에만 상세 기록
@@ -222,12 +222,13 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
   - 완료 기준: 위 단위 테스트가 모두 통과하고 `pnpm check-all`, `pnpm test` 통과
   - 변경 사항: `validity.ts`, `format.ts`, `amounts.ts` 추가. 원화는 소수를 반올림하지 않고 표시, 금액은 `BigInt` 고정소수점 계산. 상세와 한계는 `tasks/005-validity-format-amounts.md`
 
-- **Task 006: 공통 UI 컴포넌트 및 더미 데이터 구성**
+- **Task 006: 공통 UI 컴포넌트 및 더미 데이터 구성** ✅ - 완료 (2026-12-01, 커밋 `e1a2ff3`)
   - 관련 기능: F001, F003, F004
   - shadcn/ui 컴포넌트 확인·추가: Table, Badge, Button, Skeleton, Alert(스타터에 없는 Table은 `pnpm dlx shadcn@latest add table`)
   - 더미 데이터: `src/lib/quotes/fixtures.ts`에 `QuoteView` 형태로 정상/만료/다항목(30행 이상) 3종 작성. 화면(Task 007)과 PDF(Task 009) 개발, 단위 테스트에서 사용하며 Task 008 이후 실제 화면에는 쓰지 않음
   - 다크 모드·인쇄(`print:`) 변형에서 추가한 컴포넌트가 깨지지 않는지 확인
   - 완료 기준: 추가한 컴포넌트와 fixtures가 타입 에러 없이 import되고 `pnpm check-all`, `pnpm test`, `pnpm build` 통과
+  - 변경 사항: `src/components/quotes/` 공통 컴포넌트 4개와 Table, fixtures 4종 추가. 항목을 relation 순서로 정렬. 다크 테마 인쇄 시 라이트 색상 적용. 상세는 `tasks/006-common-ui-fixtures.md`
 
 **Phase 2 테스트 체크리스트 (Vitest 단위 테스트 + 조회 확인)**
 
@@ -238,7 +239,7 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
 - (Vitest) 금액 재계산 결과가 기대값과 일치하고, 불일치 데이터에서는 불일치 목록이 반환
 - (Vitest) 포맷 유틸이 원화·날짜를 화면·PDF 공용 규칙대로 출력
 - (서버 전용 스크립트) Notion 테스트 데이터가 `Quote`/`QuoteItem` 타입대로 조회되고, 30행 이상 견적서의 항목이 누락 없이 반환
-- `pnpm build` 후 `.next/static`에 `NOTION_API_KEY` 값과 Notion data source ID가 없음
+- `pnpm build` 후 `.next/static`에 `NOTION_API_KEY` 값과 Notion data source ID가 없음 (2026-12-01: 키 이름과 data source ID는 0건. 키 값 자체는 검색하지 않았고, 조회 모듈을 화면에 연결하는 Task 008 이후 다시 확인)
 
 **Phase 2 완료 조건**
 
@@ -339,7 +340,7 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
 - **Task 012: 인쇄 레이아웃 구현**
   - 관련 기능: F011
   - 인쇄 버튼(`window.print()`, 클라이언트 컴포넌트)을 `QuoteActions`에 연결
-  - 인쇄 CSS: `print:hidden`으로 헤더·버튼·테마 토글 숨김, `@page { size: A4; margin }` 설정, 인쇄 시 데스크톱 표형 강제, 표 행 중간 페이지 분할 방지(`break-inside: avoid`), 다크 모드 해제
+  - 인쇄 CSS: `print:hidden`으로 헤더·버튼·테마 토글 숨김, `@page { size: A4; margin }` 설정, 인쇄 시 데스크톱 표형 강제, 표 행 중간 페이지 분할 방지(`break-inside: avoid`), 다크 모드 해제(색상은 Task 006에서 `globals.css`에 반영)
   - 만료 배지 등 상태 표시는 인쇄 결과에도 유지
   - 완료 기준: 인쇄 미리보기에서 버튼/헤더가 숨겨지고 A4 한 흐름으로 출력
 
