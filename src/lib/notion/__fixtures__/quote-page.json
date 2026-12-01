@@ -76,6 +76,15 @@
         "type": "number",
         "number": 366666
       }
+    },
+    "공유토큰": {
+      "type": "rich_text",
+      "rich_text": [
+        {
+          "type": "text",
+          "plain_text": "test-share-token-0000000000000000"
+        }
+      ]
     }
   }
 }

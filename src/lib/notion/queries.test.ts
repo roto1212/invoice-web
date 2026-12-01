@@ -57,6 +57,11 @@ describe('queryQuoteByToken', () => {
     await expect(queryQuoteByToken(token)).resolves.toBeNull()
   })
 
+  it('공유토큰이 대소문자까지 같지 않으면 null을 돌려준다', async () => {
+    query.mockResolvedValue(page([quoteFixture]))
+    await expect(queryQuoteByToken(token.toUpperCase())).resolves.toBeNull()
+  })
+
   it('같은 토큰이 2건이면 실패한다', async () => {
     vi.spyOn(console, 'error').mockImplementation(() => {})
     query.mockResolvedValue(page([quoteFixture, quoteFixture]))

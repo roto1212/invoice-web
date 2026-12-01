@@ -97,7 +97,8 @@ src/lib/
 │   └── errors.ts      # 오류 분류 로깅
 └── quotes/            # 📄 견적서 도메인
     ├── types.ts       # 견적서·견적항목 Zod 스키마와 타입
-    └── token.ts       # 공유토큰 형식 스키마
+    ├── token.ts       # 공유토큰 형식 스키마
+    └── access.ts      # 접근 제어 진입점 (서버 전용)
 ```
 
 단위 테스트는 대상 파일 옆에 `*.test.ts`로 둔다(예: `src/lib/quotes/token.test.ts`). 설정은 루트의 `vitest.config.mts`, `vitest.setup.ts`에 있다.

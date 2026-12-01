@@ -7,11 +7,13 @@ import {
   mapQuoteItemPage,
   mapQuotePage,
   NotionMappingError,
+  readShareToken,
 } from '@/lib/notion/mapper'
-import type { Quote, QuoteItem, QuoteStatus } from '@/lib/quotes/types'
-
-// 클라이언트에게 공개하는 상태
-const PUBLIC_STATUSES = ['발송', '확정'] as const satisfies QuoteStatus[]
+import {
+  PUBLIC_QUOTE_STATUSES,
+  type Quote,
+  type QuoteItem,
+} from '@/lib/quotes/types'
 
 async function runQuery<T>(
   operation: string,
@@ -41,7 +43,7 @@ export async function queryQuoteByToken(token: string): Promise<Quote | null> {
         and: [
           { property: '공유토큰', rich_text: { equals: token } },
           {
-            or: PUBLIC_STATUSES.map(status => ({
+            or: PUBLIC_QUOTE_STATUSES.map(status => ({
               property: '상태',
               select: { equals: status },
             })),
@@ -55,7 +57,10 @@ export async function queryQuoteByToken(token: string): Promise<Quote | null> {
       // 어느 견적서를 보여줄지 정할 수 없으므로 실패시킨다.
       throw new Error('같은 공유토큰을 가진 견적서가 2건 이상입니다')
     }
-    return results[0] ? mapQuotePage(results[0]) : null
+    const [page] = results
+    // 필터의 일치 규칙에 기대지 않고 대소문자까지 같은지 확인한다.
+    if (!page || readShareToken(page) !== token) return null
+    return mapQuotePage(page)
   })
 }
 

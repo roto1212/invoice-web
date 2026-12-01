@@ -66,6 +66,10 @@ const quotePageSchema = z.object({
   }),
 })
 
+const shareTokenPageSchema = z.object({
+  properties: z.object({ 공유토큰: richTextProperty }),
+})
+
 const quoteItemPageSchema = z.object({
   id: z.string(),
   properties: z.object({
@@ -109,6 +113,13 @@ export function mapQuotePage(page: unknown): Quote {
   })
   if (!quote.success) throw new NotionMappingError('quote', quote.error)
   return quote.data
+}
+
+// 토큰 대조에만 쓴다. 도메인 객체에는 담지 않는다.
+export function readShareToken(page: unknown): string {
+  const parsed = shareTokenPageSchema.safeParse(page)
+  if (!parsed.success) throw new NotionMappingError('quote', parsed.error)
+  return parsed.data.properties.공유토큰
 }
 
 export function mapQuoteItemPage(page: unknown): QuoteItem {
