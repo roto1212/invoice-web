@@ -13,6 +13,7 @@ invoice-web/
 ├── src/                   # 📦 소스 코드 루트
 │   ├── app/              # 🚀 Next.js App Router
 │   ├── components/       # 🧩 React 컴포넌트
+│   ├── assets/fonts/     # 🔤 PDF용 Noto Sans KR TTF + OFL 라이선스 (서버에서만 읽음)
 │   └── lib/              # 🛠️ 유틸리티 및 설정
 ├── components.json       # shadcn/ui 설정
 ├── next.config.ts        # Next.js 설정
@@ -92,6 +93,10 @@ src/lib/
 ├── env.ts             # 🔧 서버 전용 환경변수 검증 (server-only, getServerEnv)
 ├── company.ts         # 🏢 회사(발행처) 정보 상수
 ├── format.ts          # 💱 원화·수량·날짜 표시 형식 (화면·PDF 공용)
+├── pdf/               # 📥 견적서 PDF 생성 (서버 전용)
+│   ├── quote-document.tsx  # A4 문서 레이아웃 (@react-pdf/renderer)
+│   ├── fonts.ts       # 한글 폰트 등록
+│   └── render.ts      # QuoteView → PDF Buffer
 ├── notion/            # 🔌 Notion 연동 (서버 전용)
 │   ├── client.ts      # SDK 클라이언트
 │   ├── queries.ts     # 견적서·항목 조회

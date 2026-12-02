@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/webp', 'image/avif'],
   },
+  // PDF 폰트는 코드에서 import하지 않고 파일 경로로 읽으므로, 배포 산출물에 직접 포함시킨다.
+  outputFileTracingIncludes: {
+    '/quotes/[token]/pdf': ['./src/assets/fonts/**/*'],
+  },
   experimental: {
     optimizePackageImports: ['lucide-react'],
   },
