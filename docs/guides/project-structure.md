@@ -100,7 +100,8 @@ src/lib/
 └── quotes/            # 📄 견적서 도메인
     ├── types.ts       # 견적서·견적항목 Zod 스키마와 타입
     ├── token.ts       # 공유토큰 형식 스키마
-    ├── access.ts      # 접근 제어 진입점 (서버 전용)
+    ├── access.ts      # 접근 제어 진입점 (서버 전용, 금액 재계산 검증 포함)
+    ├── get-quote.ts   # 토큰으로 공개 견적서 조회 + 캐시 ('use cache')
     ├── validity.ts    # 유효기간 경과 판정
     ├── amounts.ts     # 금액 재계산 검증
     └── fixtures.ts    # 화면·PDF 개발용 더미 데이터

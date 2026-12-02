@@ -46,7 +46,7 @@
 
 ## 결정 사항
 
-- 미리보기 분기는 `NODE_ENV`로 막는다. `NODE_ENV`는 Next.js가 정하는 값이라 `env.ts`를 거치지 않았다. Task 008에서 이 분기를 통째로 제거한다.
+- 미리보기 분기는 `NODE_ENV`로 막는다. `NODE_ENV`는 Next.js가 정하는 값이라 `env.ts`를 거치지 않았다. Task 008에서 이 분기를 제거했다.
 - PDF 버튼은 `Link` 대신 `<a download>`를 쓴다. 다운로드 응답이라 라우트 prefetch가 필요 없다.
 - 유효기간이 없으면 항목 자체를 표시하지 않는다. 비어 있는 회사 정보 값도 같다.
 - 인쇄 버튼은 Task 012에서 `quote-actions.tsx`에 추가한다.
