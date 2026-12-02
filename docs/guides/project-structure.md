@@ -7,7 +7,8 @@
 ```
 invoice-web/
 ├── docs/                   # 📚 프로젝트 문서
-│   └── guides/            # 개발 가이드 모음
+│   └── guides/            # 개발 가이드 모음 (operator-guide.md 운영, deployment.md 배포 포함)
+├── scripts/                # 🧪 배포 후 스모크 테스트(smoke-test.sh)
 ├── tasks/                  # 📝 Task 명세 파일 (000-sample.md 형식)
 ├── public/                # 🌍 정적 파일 (이미지, 아이콘)
 ├── src/                   # 📦 소스 코드 루트
