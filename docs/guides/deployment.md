@@ -42,7 +42,19 @@ pnpm build       # 프로덕션 빌드
 
 형식(32~128자)만 맞으면 존재하지 않는 토큰도 요청마다 Notion을 조회합니다(실패는 캐시하지 않음). 무작위 토큰을 대량으로 보내면 Notion 요청 제한(평균 초당 3회)이 소진돼 캐시되지 않은 정상 요청이 실패할 수 있습니다(캐시에 있는 견적서는 영향이 없습니다). 이는 코드가 아니라 플랫폼에서 막습니다.
 
-- Vercel 예: Project → Firewall에서 `/quotes/` 경로에 IP당 요청 제한 규칙을 추가합니다(예: 1분에 60회 초과 시 차단). 값은 실제 사용량에 맞춰 조정합니다.
+- Vercel 설정 순서: 프로젝트 → **Firewall** → **Configure** → **+ New Rule**.
+  1. If: `Request Path` / **Starts with** / `/quotes/` (기본값 `Equals`는 정확히 같은 주소만 걸리므로 바꿉니다. PDF 주소도 포함됩니다)
+  2. Then: **Rate Limit**(기본값 `Log`는 기록만 함), 방식 Fixed Window, IP 기준, 60초에 60회 정도로 시작
+  3. **Add Rule** → 오른쪽 위 **Review Changes** → **Publish**(Publish해야 운영에 적용됩니다)
+- 확인: 형식이 틀린 토큰 경로로 한도보다 많이 요청해 429가 오는지 봅니다. 이 경로는 Notion을 호출하지 않아 안전합니다.
+
+  ```bash
+  for i in $(seq 1 90); do curl -s -o /dev/null -w "%{http_code}\n" https://<운영 주소>/quotes/short/pdf; done | sort | uniq -c
+  ```
+
+  한도 60이면 404가 60번, 이후 429가 나옵니다. 걸린 IP는 시간 창이 지나면 풀립니다.
+
+- Hobby 요금제는 Rate Limit 규칙을 1개까지(커스텀 규칙 총 3개) 만들 수 있습니다.
 - 제한이 걸린 클라이언트는 정상 요청도 막히므로, 사내 공용 IP에서 여러 명이 열람하는 경우 한도를 넉넉히 잡으세요.
 
 ## 5. 스모크 테스트

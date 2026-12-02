@@ -397,7 +397,7 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
   - 운영 환경 스모크 테스트: 유효/무효 토큰 접속, PDF 다운로드, 안내 페이지
   - 완료 기준: 운영 URL에서 스모크 테스트 통과, 운영자 가이드만 보고 견적서 발송까지 가능
   - 변경 사항: `docs/guides/operator-guide.md`, `docs/guides/deployment.md`, `scripts/smoke-test.sh`(로컬 개발 서버에서 19항목 통과 확인), README에 환경변수·문서·점검 안내 추가. 남용 방어는 플랫폼 요청 제한으로 대응하기로 결정(Task 014 개선 항목 1). 상세는 `tasks/015-deploy-operator-guide.md`
-  - **배포 결과(2026-12-02)**: 운영 주소에서 스모크 테스트 19항목 통과, 운영 PDF 한글 정상(사용자 확인과 폰트 임베드 확인), 보안 헤더·번들 노출 점검 통과. **발견: Vercel 서버리스에서 `use cache`(인메모리)가 요청 사이에 유지되지 않아 견적서 페이지가 매번 1~2초 걸리고 Notion을 매번 호출함** → `'use cache: remote'` 전환을 후속 과제로 검토(`tasks/015-deploy-operator-guide.md`). 요청 제한 설정 여부, PDF 버튼 클릭·인쇄 미리보기, `company.ts` 실제 값 교체는 미확인
+  - **배포 결과(2026-12-02)**: 운영 주소에서 스모크 테스트 19항목 통과, 운영 PDF 한글 정상(사용자 확인과 폰트 임베드 확인), 보안 헤더·번들 노출 점검 통과. **발견: Vercel 서버리스에서 `use cache`(인메모리)가 요청 사이에 유지되지 않아 견적서 페이지가 매번 1~2초 걸리고 Notion을 매번 호출함** → `'use cache: remote'` 전환을 후속 과제로 검토(`tasks/015-deploy-operator-guide.md`). 요청 제한은 설정·검증 완료(60회 이후 429). PDF 버튼 클릭·인쇄 미리보기, `company.ts` 실제 값 교체는 미확인
 
 **Phase 5 테스트 체크리스트 (Playwright MCP)**
 
