@@ -21,8 +21,7 @@ export const metadata: Metadata = {
     default: '견적서 뷰어',
     template: '%s | 견적서 뷰어',
   },
-  description:
-    'Notion으로 작성한 견적서를 웹에서 확인하고 PDF로 내려받는 견적서 뷰어',
+  description: '전달받은 링크로 견적서를 확인하고 PDF로 내려받는 견적서 뷰어',
 }
 
 export default function RootLayout({

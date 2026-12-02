@@ -29,7 +29,7 @@ invoice-web/
 ```
 src/app/
 ├── layout.tsx              # 🎨 루트 레이아웃 (헤더/푸터, 전역 metadata)
-├── page.tsx                # 🏠 안내 페이지 (/)
+├── page.tsx                # 🏠 서비스 안내 (/, 정적)
 ├── globals.css             # 🎨 전역 CSS 스타일
 ├── favicon.ico             # 🔖 파비콘
 └── quotes/
