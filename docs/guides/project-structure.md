@@ -38,7 +38,8 @@ src/app/
         ├── loading.tsx     # ⏳ params 읽는 동안의 Suspense 폴백
         ├── not-found.tsx   # 🚫 접근 불가 (모든 실패 사유 공통)
         └── pdf/
-            └── route.ts    # 📥 PDF 다운로드 핸들러 (골격, 501)
+            └── route.ts    # 📥 PDF 다운로드 핸들러 (접근 제어 → PDF 응답, 실패 404)
+            └── route.test.ts
 ```
 
 **🚀 App Router 규칙:**
@@ -95,6 +96,7 @@ src/lib/
 ├── format.ts          # 💱 원화·수량·날짜 표시 형식 (화면·PDF 공용)
 ├── pdf/               # 📥 견적서 PDF 생성 (서버 전용)
 │   ├── quote-document.tsx  # A4 문서 레이아웃 (@react-pdf/renderer)
+│   ├── filename.ts    # 다운로드 파일명·Content-Disposition(RFC 5987)
 │   ├── fonts.ts       # 한글 폰트 등록
 │   └── render.ts      # QuoteView → PDF Buffer
 ├── notion/            # 🔌 Notion 연동 (서버 전용)
