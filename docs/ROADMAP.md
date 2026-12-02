@@ -3,8 +3,8 @@
 운영자가 Notion에 작성한 견적서를 클라이언트가 로그인 없이 토큰 URL로 확인하고 PDF로 내려받게 하는 서비스입니다.
 
 **📅 최종 업데이트**: 2026-12-02
-**📄 문서 버전**: v1.15 (근거 문서: `docs/PRD.md`, v1.14 대비 Task 009 완료와 오픈 이슈 #4-b·#5 결정 반영)
-**📊 진행 상황**: Phase 3 진행 중 (9/15 Tasks 완료)
+**📄 문서 버전**: v1.16 (근거 문서: `docs/PRD.md`, v1.15 대비 Task 010 완료 반영)
+**📊 진행 상황**: Phase 3 진행 중 (10/15 Tasks 완료)
 
 ## 개요
 
@@ -296,7 +296,7 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
   - 완료 기준: 더미 데이터 PDF에서 한글이 깨지지 않고 30행 이상 견적서가 규칙대로 분할됨
   - 변경 사항: `@react-pdf/renderer` 4.9.0(4.9.1·4.9.2는 릴리스 1주 미만이라 제외) 추가. `src/lib/pdf/`(`quote-document.tsx`, `fonts.ts`, `render.ts`), Noto Sans KR Regular·Bold(서브셋 정적 TTF)와 OFL을 `src/assets/fonts/`에 번들, `outputFileTracingIncludes`로 배포 산출물에 포함. 상세와 한계는 `tasks/009-pdf-document-font.md`
 
-- **Task 010: PDF 다운로드 Route Handler 및 버튼 연동**
+- **Task 010: PDF 다운로드 Route Handler 및 버튼 연동** ✅ - 완료 (2026-12-02, 커밋 `915e16c`)
   - 관련 기능: F003, F002(동일 검증 재사용), F004(만료 견적서 PDF 유지)
   - `src/app/quotes/[token]/pdf/route.ts`: Task 004의 `access.ts`를 그대로 재사용, 실패 시 페이지와 같은 일반화 응답(404). Node 런타임 유지(Edge 지정 금지)
   - 응답 헤더(최종 확정): `Content-Type: application/pdf`, `Content-Disposition: attachment; filename*=UTF-8''견적서_{견적번호}.pdf`(RFC 5987 인코딩 + ASCII 대체 파일명), `Cache-Control: private, no-store`, `X-Robots-Tag: noindex`
@@ -304,6 +304,7 @@ PRD의 오픈 이슈 5건을 언제까지 결정해야 하는지 정리했습니
   - 데이터는 Task 008의 캐시 함수를 재사용해 화면과 같은 값으로 생성. 만료 여부는 요청 시점에 `validity.ts`로 계산하고, 만료 견적서도 PDF 다운로드 유지(PRD 사용자 여정)
   - `QuoteActions` PDF 버튼(클라이언트 컴포넌트): 생성 중 로딩 표시, 실패 시 오류 메시지(Alert/토스트), 중복 클릭 방지
   - 완료 기준: 버튼 한 번으로 `견적서_{견적번호}.pdf`가 저장되고 화면 금액과 일치
+  - 변경 사항: `route.ts` 구현(`resolveQuoteAccess` 재사용, 실패는 사유와 무관하게 본문 없는 404, PDF 생성 실패는 500), `src/lib/pdf/filename.ts`(파일명 정리와 `Content-Disposition`). 응답은 `private, no-store`와 `nosniff`를 붙이고 노인덱스·`no-referrer`는 `next.config.ts` 헤더가 붙임. 버튼은 `<a download>` 링크를 유지했고 로딩·오류 표시와 중복 클릭 방지는 구현하지 않음(링크 방식이라 브라우저 다운로드 UI에 맡김). 상세는 `tasks/010-pdf-download-route.md`
 
 - **Task 011: 핵심 기능 통합 테스트**
   - 관련 기능: F001, F002, F003, F004, F010
