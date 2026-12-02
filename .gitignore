@@ -44,5 +44,8 @@ next-env.d.ts
 # claude local
 .claude/settings.local.json
 
+# playwright mcp 산출물(스냅샷, 스크린샷, 다운로드 파일)
+.playwright-mcp/
+
 # shrimp task manager (로컬 작업 데이터)
 .shrimp_data/
