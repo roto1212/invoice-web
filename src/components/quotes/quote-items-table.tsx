@@ -28,7 +28,9 @@ export function QuoteItemsTable({ items }: { items: QuoteItem[] }) {
         </TableHeader>
         <TableBody>
           {items.map((item, index) => (
-            <TableRow key={item.id} className="break-inside-avoid">
+            // key는 순번을 쓴다. item.id(Notion 페이지 ID)를 쓰면 서버 컴포넌트 전송 데이터(RSC payload)로
+            // 브라우저에 그대로 나간다. 목록은 읽기 전용이라 순번 key로 충분하다.
+            <TableRow key={index + 1} className="break-inside-avoid">
               <TableCell className="text-muted-foreground text-right tabular-nums">
                 {index + 1}
               </TableCell>
