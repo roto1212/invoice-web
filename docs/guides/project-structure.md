@@ -114,7 +114,7 @@ src/lib/
     └── fixtures.ts    # 화면·PDF 개발용 더미 데이터
 ```
 
-단위 테스트는 대상 파일 옆에 `*.test.ts`로 둔다(예: `src/lib/quotes/token.test.ts`). 설정은 루트의 `vitest.config.mts`, `vitest.setup.ts`에 있다.
+단위 테스트는 대상 파일 옆에 `*.test.ts`(컴포넌트는 `*.test.tsx`)로 둔다(예: `src/lib/quotes/token.test.ts`). 설정은 루트의 `vitest.config.mts`, `vitest.setup.ts`에 있다.
 
 **📚 lib/ 폴더 확장 가이드:**
 

@@ -1,7 +1,9 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { pdfContentDisposition } from '@/lib/pdf/filename'
 import { renderQuotePdf } from '@/lib/pdf/render'
+import { edgeCaseViews, specialNumberView } from '@/lib/quotes/edge-cases'
 import {
   expiredQuoteView,
   manyItemsQuoteView,
@@ -41,5 +43,33 @@ describe('renderQuotePdf', () => {
       mkdirSync(outDir, { recursive: true })
       writeFileSync(path.join(outDir, 'many.pdf'), pdf)
     }
+  })
+
+  it.each(edgeCaseViews)(
+    '엣지 케이스(%s)도 PDF가 만들어진다',
+    async (name, view) => {
+      const pdf = await renderQuotePdf(view)
+
+      expect(pdf.subarray(0, 5).toString()).toBe('%PDF-')
+      expect(pageCount(pdf)).toBeGreaterThanOrEqual(1)
+      if (outDir) {
+        mkdirSync(outDir, { recursive: true })
+        writeFileSync(
+          path.join(
+            outDir,
+            `edge-${edgeCaseViews.findIndex(v => v[0] === name)}.pdf`
+          ),
+          pdf
+        )
+      }
+    }
+  )
+
+  it('특수문자 견적번호도 다운로드 헤더는 안전한 ASCII다', () => {
+    const header = pdfContentDisposition(specialNumberView.quote.quoteNumber)
+
+    expect(header).toMatch(/^[\x20-\x7E]+$/)
+    expect(header).not.toMatch(/[\r\n]/)
+    expect(header.match(/filename="([^"]*)"/)?.[1]).toMatch(/^[\w.-]+$/)
   })
 })
