@@ -32,7 +32,7 @@ export default async function QuotePage({
   const isExpired = isQuoteExpired(result.quote.validUntil, new Date())
 
   return (
-    <Container size="md" className="py-8 sm:py-12">
+    <Container size="md" className="py-8 sm:py-12 print:max-w-none print:p-0">
       <QuoteDocument
         view={{ quote: result.quote, items: result.items, isExpired }}
         token={token}

@@ -132,6 +132,12 @@
   }
 }
 
+/* 인쇄 용지는 A4로 고정하고 여백은 용지 쪽에서 준다(화면용 패딩은 print:p-0으로 뺀다). */
+@page {
+  size: A4;
+  margin: 15mm 14mm;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

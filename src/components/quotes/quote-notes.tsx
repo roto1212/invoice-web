@@ -3,7 +3,10 @@ export function QuoteNotes({ notes }: { notes: string | null }) {
   if (!notes) return null
 
   return (
-    <section aria-labelledby="quote-notes-title" className="space-y-2">
+    <section
+      aria-labelledby="quote-notes-title"
+      className="break-inside-avoid space-y-2"
+    >
       <h2 id="quote-notes-title" className="text-sm font-semibold">
         비고
       </h2>
