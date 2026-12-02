@@ -62,7 +62,7 @@ src/components/
 │   ├── container.tsx  # 컨테이너 래퍼
 │   ├── header.tsx     # 헤더
 │   └── footer.tsx     # 푸터
-├── quotes/            # 📄 견적서 전용 표시 컴포넌트 (화면 조립, 헤더, 항목 표·카드, 합계, 배지, 접근 불가 안내)
+├── quotes/            # 📄 견적서 전용 표시 컴포넌트 (화면 조립, 헤더, 기본정보, 항목 표, 합계, 배지, 접근 불가 안내)
 ├── providers/         # 🔧 Context 프로바이더
 │   └── theme-provider.tsx
 └── theme-toggle.tsx   # 🌓 테마 토글

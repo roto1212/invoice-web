@@ -1,4 +1,5 @@
 import { Money } from '@/components/quotes/money'
+import { TruncatedText } from '@/components/quotes/truncated-text'
 import {
   Table,
   TableBody,
@@ -10,11 +11,11 @@ import {
 import { formatQuantity } from '@/lib/format'
 import type { QuoteItem } from '@/lib/quotes/types'
 
-// md 이상과 인쇄에서 쓰는 표. 모바일은 QuoteItemsCards가 맡는다.
+// 모든 폭에서 표를 쓴다. 폭이 좁으면 표 영역만 가로 스크롤하고, 긴 항목명은 줄여서 보여 준다.
 export function QuoteItemsTable({ items }: { items: QuoteItem[] }) {
   return (
-    <div className="hidden md:block print:block">
-      <Table>
+    <div>
+      <Table className="min-w-[34rem]">
         <caption className="sr-only">견적 항목</caption>
         <TableHeader>
           <TableRow>
@@ -31,8 +32,12 @@ export function QuoteItemsTable({ items }: { items: QuoteItem[] }) {
               <TableCell className="text-muted-foreground text-right tabular-nums">
                 {index + 1}
               </TableCell>
-              <TableCell className="break-keep whitespace-normal">
-                {item.name}
+              <TableCell>
+                {/* 인쇄에서는 잘리지 않게 전체 이름을 보여 준다 */}
+                <TruncatedText
+                  text={item.name}
+                  className="max-w-[9rem] sm:max-w-[14rem] md:max-w-[18rem] print:max-w-none print:break-keep print:whitespace-normal"
+                />
               </TableCell>
               <TableCell className="text-right tabular-nums">
                 {formatQuantity(item.quantity)}

@@ -1,7 +1,5 @@
 import { CompanyInfo } from '@/components/quotes/company-info'
-import { QuoteActions } from '@/components/quotes/quote-actions'
 import { QuoteHeader } from '@/components/quotes/quote-header'
-import { QuoteItemsCards } from '@/components/quotes/quote-items-cards'
 import { QuoteItemsTable } from '@/components/quotes/quote-items-table'
 import { QuoteNotes } from '@/components/quotes/quote-notes'
 import { QuoteSummary } from '@/components/quotes/quote-summary'
@@ -20,12 +18,9 @@ export function QuoteDocument({ view, token }: QuoteDocumentProps) {
 
   return (
     <article className="space-y-8">
-      <QuoteHeader quote={quote} isExpired={isExpired} />
-      <QuoteActions token={token} />
+      <QuoteHeader quote={quote} isExpired={isExpired} token={token} />
       <section aria-label="견적 내역" className="space-y-6">
         <QuoteItemsTable items={items} />
-        <QuoteItemsCards items={items} />
-        <Separator className="md:hidden print:hidden" />
         <QuoteSummary quote={quote} />
       </section>
       <QuoteNotes notes={quote.notes} />
