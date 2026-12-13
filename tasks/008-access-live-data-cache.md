@@ -22,7 +22,7 @@
 - [x] 금액 불일치 → `unavailable` (단위 테스트)
 - [x] 유효기간 경과 견적서는 접근되고 만료 배지가 표시됨
 - [x] 페이지 코드에서 fixtures import 제거
-- [ ] Notion 수정 후 캐시 만료 시간 내 새 값이 반영됨 (미확인)
+- [x] Notion 수정 후 캐시 만료 시간 내 새 값이 반영됨 (Task 011에서 60초 설정으로 확인)
 - [x] `pnpm check-all`, `pnpm build` 통과
 
 ## 구현 단계

@@ -17,7 +17,7 @@ pnpm check-all    # typecheck + lint + format:check + test
 pnpm build
 ```
 
-요구사항과 개발 순서는 `docs/PRD.md`, `docs/ROADMAP.md`를, 개발 지침은 `CLAUDE.md`와 `docs/guides/`를 참고하세요.
+요구사항과 개발 순서는 `docs/PRD.md`, `docs/roadmaps/ROADMAP_v1.md`를, 개발 지침은 `CLAUDE.md`와 `docs/guides/`를 참고하세요.
 
 ## 문서
 
