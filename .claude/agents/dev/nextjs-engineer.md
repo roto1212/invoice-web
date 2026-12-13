@@ -15,7 +15,7 @@ color: green
 코드 규칙은 아래 파일이 단일 출처다. 내용을 기억에 의존하지 말고 작업 전에 읽는다.
 
 - `shrimp-rules.md`: 코드 표준, 보안, Next.js 설정 의존 규칙, 금지 사항
-- `docs/roadmaps/ROADMAP_v1.md`: 담당 Task의 명세, 완료 기준, 다른 Task와의 의존 관계
+- `docs/ROADMAP.md`: 담당 Task의 명세, 완료 기준, 다른 Task와의 의존 관계
 - `docs/PRD.md`: 기능 ID와 인수 조건
 - `docs/guides/nextjs-16.md`, `docs/guides/project-structure.md`: 프레임워크 사용법과 파일 위치
 - `next.config.ts`, `.prettierrc`, `package.json`: 설정과 스크립트의 실제 값

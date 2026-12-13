@@ -5,7 +5,7 @@
 - 프로젝트명: **invoice-web** (Notion 견적서 뷰어 MVP, 학습용이지만 프로덕션 수준으로 구현)
 - 스택: Next.js 16.4.6 (App Router, Turbopack), React 19, TypeScript 5 **strict**, TailwindCSS v4, shadcn/ui (new-york), pnpm
 - 데이터 소스: Notion API (`@notionhq/client`), **서버에서만** 호출
-- 기준 문서: `docs/PRD.md`(요구사항), `docs/roadmaps/ROADMAP_v1.md`(Task 순서·의존성), `docs/guides/*.md`(상세 가이드)
+- 기준 문서: `docs/PRD.md`(요구사항), `docs/ROADMAP.md`(Task 순서·의존성), `docs/guides/*.md`(상세 가이드)
 - 코드 현황: 로그인/회원가입/Hero 등 **스타터 잔재**가 남아 있음. ROADMAP Task 001에서 정리 대상이며, 잔재를 참고해 새 기능을 만들지 않는다.
 
 ## 프로젝트 아키텍처
@@ -104,7 +104,7 @@
 
 ### Task 진행 순서
 
-1. `docs/roadmaps/ROADMAP_v1.md`에서 다음 Task와 선결 의존성(Task 번호, 오픈 이슈 게이트)을 확인한다.
+1. `docs/ROADMAP.md`에서 다음 Task와 선결 의존성(Task 번호, 오픈 이슈 게이트)을 확인한다.
 2. 오픈 이슈 게이트가 미결정이면 **해당 Task를 시작하지 않고** 사용자에게 결정을 요청한다.
 3. `tasks/XXX-description.md`를 `000-sample.md` 형식으로 만든다. API/비즈니스 로직 Task는 "## 테스트 체크리스트"를 반드시 포함한다.
 4. 구현 후 각 단계마다 Task 파일의 체크박스를 갱신한다.
@@ -122,19 +122,19 @@ pnpm build
 
 ## 핵심 파일 연동 표준
 
-| 변경 대상                  | 함께 수정해야 하는 파일                                                                        |
-| -------------------------- | ---------------------------------------------------------------------------------------------- |
-| 환경변수 추가              | `src/lib/env.ts`(Zod 스키마 + `parse` 입력), 배포 환경 문서                                    |
-| 라우트 추가/이동           | `docs/roadmaps/ROADMAP_v1.md` 라우트 표, `docs/guides/project-structure.md`, `pnpm build` 확인 |
-| 새 shadcn 컴포넌트 추가    | `src/components/ui/`(CLI 생성), `package.json`/`pnpm-lock.yaml`(자동 변경)                     |
-| Notion 스키마(속성) 변경   | Zod 스키마·타입 파일, fixtures, `docs/PRD.md` 데이터 모델                                      |
-| 완료된 Task                | `tasks/XXX-*.md` 체크박스, `docs/roadmaps/ROADMAP_v1.md` 진행 상황 라인·✅ 표시                |
-| 스타터 잔재 삭제(Task 001) | `src/app/layout.tsx` metadata(제목·설명), `docs/guides/project-structure.md`                   |
-| 의존성 추가/삭제           | `package.json`, `pnpm-lock.yaml`, `CLAUDE.md` 기술 스택(해당 시)                               |
+| 변경 대상                  | 함께 수정해야 하는 파일                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------- |
+| 환경변수 추가              | `src/lib/env.ts`(Zod 스키마 + `parse` 입력), 배포 환경 문서                        |
+| 라우트 추가/이동           | `docs/ROADMAP.md` 라우트 표, `docs/guides/project-structure.md`, `pnpm build` 확인 |
+| 새 shadcn 컴포넌트 추가    | `src/components/ui/`(CLI 생성), `package.json`/`pnpm-lock.yaml`(자동 변경)         |
+| Notion 스키마(속성) 변경   | Zod 스키마·타입 파일, fixtures, `docs/PRD.md` 데이터 모델                          |
+| 완료된 Task                | `tasks/XXX-*.md` 체크박스, `docs/ROADMAP.md` 진행 상황 라인·✅ 표시                |
+| 스타터 잔재 삭제(Task 001) | `src/app/layout.tsx` metadata(제목·설명), `docs/guides/project-structure.md`       |
+| 의존성 추가/삭제           | `package.json`, `pnpm-lock.yaml`, `CLAUDE.md` 기술 스택(해당 시)                   |
 
 ## AI 의사결정 표준
 
-- 요구사항이 모호하면 `docs/PRD.md` → `docs/roadmaps/ROADMAP_v1.md` → `docs/guides/*` 순으로 근거를 찾고, 근거가 없을 때만 사용자에게 묻는다.
+- 요구사항이 모호하면 `docs/PRD.md` → `docs/ROADMAP.md` → `docs/guides/*` 순으로 근거를 찾고, 근거가 없을 때만 사용자에게 묻는다.
 - 규칙 충돌 시 우선순위: **이 문서 및 프로젝트 설정 파일(`.prettierrc`, `eslint.config.mjs`, `tsconfig.json`) > 프로젝트 `CLAUDE.md` > 사용자 전역 지침**.
 - 컴포넌트 배치 판단:
   - 비즈니스 로직 없는 범용 UI → `components/ui/` (shadcn 기반)
