@@ -29,18 +29,25 @@ invoice-web/
 
 ```
 src/app/
-├── layout.tsx              # 🎨 루트 레이아웃 (헤더/푸터, 전역 metadata)
-├── page.tsx                # 🏠 서비스 안내 (/, 정적)
+├── layout.tsx              # 🎨 루트 레이아웃 (html/body/테마/토스트, 전역 metadata)
+├── not-found.tsx           # 🚫 없는 주소의 404 (공개 헤더/푸터 포함)
 ├── globals.css             # 🎨 전역 CSS 스타일
 ├── favicon.ico             # 🔖 파비콘
-└── quotes/
-    └── [token]/
-        ├── page.tsx        # 📄 견적서 보기 (noindex)
-        ├── loading.tsx     # ⏳ params 읽는 동안의 Suspense 폴백
-        ├── not-found.tsx   # 🚫 접근 불가 (모든 실패 사유 공통)
-        └── pdf/
-            └── route.ts    # 📥 PDF 다운로드 핸들러 (접근 제어 → PDF 응답, 실패 404)
-            └── route.test.ts
+├── (public)/               # 👥 공개 화면 (URL에는 나타나지 않는 라우트 그룹)
+│   ├── layout.tsx          # 🧱 공개 헤더/푸터
+│   ├── page.tsx            # 🏠 서비스 안내 (/, 정적)
+│   └── quotes/
+│       └── [token]/
+│           ├── page.tsx        # 📄 견적서 보기 (noindex)
+│           ├── loading.tsx     # ⏳ params 읽는 동안의 Suspense 폴백
+│           ├── not-found.tsx   # 🚫 접근 불가 (모든 실패 사유 공통)
+│           └── pdf/
+│               ├── route.ts    # 📥 PDF 다운로드 핸들러 (접근 제어 → PDF 응답, 실패 404)
+│               └── route.test.ts
+└── admin/                  # 🔒 관리자 (noindex)
+    ├── layout.tsx          # 🧱 관리자 틀 (세션을 읽지 않음)
+    ├── login/page.tsx      # 🔑 로그인 (/admin/login)
+    └── (console)/page.tsx  # 📋 견적서 목록 (/admin, requireAdmin 뒤에서만)
 ```
 
 **🚀 App Router 규칙:**

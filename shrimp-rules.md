@@ -24,12 +24,14 @@
 
 ### 계획된 라우트 (ROADMAP 기준)
 
-| 경로                  | 파일                                   | 비고                                   |
-| --------------------- | -------------------------------------- | -------------------------------------- |
-| `/`                   | `src/app/page.tsx`                     | 정적 안내 페이지                       |
-| `/quotes/[token]`     | `src/app/quotes/[token]/page.tsx`      | noindex, Suspense 스트리밍             |
-| 접근 불가             | `src/app/quotes/[token]/not-found.tsx` | `notFound()`로 처리                    |
-| `/quotes/[token]/pdf` | `src/app/quotes/[token]/pdf/route.ts`  | Node 런타임, `Cache-Control: no-store` |
+| 경로                  | 파일                                            | 비고                                     |
+| --------------------- | ----------------------------------------------- | ---------------------------------------- |
+| `/`                   | `src/app/(public)/page.tsx`                     | 정적 안내 페이지                         |
+| `/quotes/[token]`     | `src/app/(public)/quotes/[token]/page.tsx`      | noindex, Suspense 스트리밍               |
+| 접근 불가             | `src/app/(public)/quotes/[token]/not-found.tsx` | `notFound()`로 처리                      |
+| `/quotes/[token]/pdf` | `src/app/(public)/quotes/[token]/pdf/route.ts`  | Node 런타임, `Cache-Control: no-store`   |
+| `/admin/login`        | `src/app/admin/login/page.tsx`                  | noindex                                  |
+| `/admin`              | `src/app/admin/(console)/page.tsx`              | `requireAdmin()` 통과 뒤에만 데이터 조회 |
 
 ## 코드 표준
 

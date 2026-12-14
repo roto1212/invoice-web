@@ -4,7 +4,7 @@
 
 **📅 최종 업데이트**: 2026-12-14
 **📄 문서 버전**: v2.1 (근거: `docs/PRD.md`(MVP), 사용자 고도화 요구사항 2건, `tasks/011`·`014`·`015`의 한계와 미확인 항목, 현재 `src/` 코드)
-**📊 진행 상황**: 0/8 Tasks 완료 (착수 전, 오픈 이슈 A1~A9 결정 완료)
+**📊 진행 상황**: 1/8 Tasks 완료 (Task 016 완료, 오픈 이슈 A1~A9 결정 완료)
 **🔗 이전 로드맵**: MVP 로드맵(Task 001~015, 전체 완료)은 [`docs/roadmaps/ROADMAP_v1.md`](./roadmaps/ROADMAP_v1.md)
 
 ## 개요
@@ -282,7 +282,7 @@ A1~A9는 2026-12-14에 모두 아래 안으로 결정했습니다. 바꾸려면 
 **목표**: 관리자 영역의 경로·레이아웃·헤더·타입·판정 규칙을 먼저 갖추되, 데이터 조회 코드는 넣지 않고 모든 관리자 요청을 차단하는 상태로 둡니다.
 **선결 이슈**: A7(Task 016), A4·A5·A6(Task 017)
 
-- **Task 016: 라우트 그룹 분리 및 관리자 경로 골격 구축** - 우선순위
+- **Task 016: 라우트 그룹 분리 및 관리자 경로 골격 구축** ✅ - 완료 (2026-12-14). See: /tasks/016-admin-route-skeleton.md
   - 관련 기능: F013, F014, F016 (구조)
   - 라우트 그룹 분리(A7): 공개 화면(`page.tsx`, `quotes/`)을 `src/app/(public)/`로 옮기고 공개 헤더·푸터를 `(public)/layout.tsx`로 이동. 루트 레이아웃은 `html`/`body`/`ThemeProvider`/`Toaster`만 유지. URL은 바뀌지 않아야 함
   - 관리자 골격: `src/app/admin/layout.tsx`(관리자용 제목만 있는 정적 틀, 세션 읽기 없음), `src/app/admin/login/page.tsx`(현재는 "관리자 로그인 준비 중" 안내만), `src/app/admin/(console)/page.tsx`(빈 자리)
@@ -292,12 +292,12 @@ A1~A9는 2026-12-14에 모두 아래 안으로 결정했습니다. 바꾸려면 
   - 문서 동기화: `docs/guides/project-structure.md` 라우트 구조
   - 완료 기준: `/`, `/quotes/[token]`, `/quotes/[token]/pdf`의 응답·빌드 유형(○/◐/ƒ)이 이동 전과 같고, `/admin`은 항상 `/admin/login`으로 이동하며 `pnpm check-all`, `pnpm build` 통과
   - 테스트 체크리스트
-    - (Vitest) 현재 `requireAdmin()`이 어떤 입력에서도 리다이렉트를 던짐(`next/navigation` 모킹)
-    - (Vitest) 기존 단위 테스트 전부 통과(공개 경로 회귀 없음)
-    - (Playwright MCP) `/admin` 접속 → `/admin/login`으로 이동, 목록 영역 없음
-    - (Playwright MCP) `/admin`, `/admin/login` 응답에 `X-Robots-Tag: noindex, nofollow`, `Referrer-Policy: no-referrer`, robots noindex 메타 존재
-    - (Playwright MCP) `/`, 정상 견적서, 접근 불가 견적서, PDF 다운로드가 이동 전과 같게 동작하고 공개 헤더가 그대로 보임. 관리자 화면에는 공개 헤더가 없음
-    - `scripts/smoke-test.sh`를 로컬 개발 서버에 실행해 기존 19항목 통과
+    - ✅ (Vitest) 현재 `requireAdmin()`이 어떤 입력에서도 리다이렉트를 던짐(`next/navigation` 모킹)
+    - ✅ (Vitest) 기존 단위 테스트 전부 통과(공개 경로 회귀 없음)
+    - ✅ (Playwright MCP) `/admin` 접속 → `/admin/login`으로 이동, 목록 영역 없음
+    - ✅ (Playwright MCP) `/admin`, `/admin/login` 응답에 `X-Robots-Tag: noindex, nofollow`, `Referrer-Policy: no-referrer`, robots noindex 메타 존재
+    - ✅ (Playwright MCP) `/`, 정상 견적서, 접근 불가 견적서, PDF 다운로드가 이동 전과 같게 동작하고 공개 헤더가 그대로 보임. 관리자 화면에는 공개 헤더가 없음
+    - ✅ `scripts/smoke-test.sh`를 로컬 개발 서버에 실행해 기존 19항목 통과
 
 - **Task 017: 관리자 타입 및 링크 상태 판정 순수 함수 구현**
   - 관련 기능: F014, F015

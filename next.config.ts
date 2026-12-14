@@ -50,6 +50,20 @@ const nextConfig: NextConfig = {
           },
         ],
       },
+      {
+        // 관리자 경로: 색인 차단 + Referer 유출 차단.
+        source: '/admin/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow',
+          },
+          {
+            key: 'Referrer-Policy',
+            value: 'no-referrer',
+          },
+        ],
+      },
     ]
   },
 }
