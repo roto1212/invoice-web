@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { Container } from '@/components/layout/container'
 
 export const metadata: Metadata = {
   title: '관리자',
@@ -15,13 +14,6 @@ export default function AdminLayout({
 }>) {
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="bg-background border-b">
-        <Container>
-          <div className="flex h-16 items-center">
-            <span className="text-xl font-bold">견적서 뷰어 관리자</span>
-          </div>
-        </Container>
-      </header>
       <main className="flex-1">{children}</main>
     </div>
   )

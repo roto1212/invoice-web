@@ -32,6 +32,7 @@
 | `/quotes/[token]/pdf` | `src/app/(public)/quotes/[token]/pdf/route.ts`  | Node 런타임, `Cache-Control: no-store`   |
 | `/admin/login`        | `src/app/admin/login/page.tsx`                  | noindex                                  |
 | `/admin`              | `src/app/admin/(console)/page.tsx`              | `requireAdmin()` 통과 뒤에만 데이터 조회 |
+| `/admin/preview`      | `src/app/admin/(console)/preview/page.tsx`      | 개발 전용, 운영에서 404                  |
 
 ## 코드 표준
 

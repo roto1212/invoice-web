@@ -47,7 +47,10 @@ src/app/
 └── admin/                  # 🔒 관리자 (noindex)
     ├── layout.tsx          # 🧱 관리자 틀 (세션을 읽지 않음)
     ├── login/page.tsx      # 🔑 로그인 (/admin/login)
-    └── (console)/page.tsx  # 📋 견적서 목록 (/admin, requireAdmin 뒤에서만)
+    └── (console)/          # 🗂️ 로그인 뒤 화면
+        ├── layout.tsx      # 🧱 상단 바
+        ├── page.tsx        # 📋 견적서 목록 (/admin, requireAdmin 뒤에서만)
+        └── preview/page.tsx # 🧪 개발 전용 미리보기 (운영 404, Task 020에서 제거)
 ```
 
 **🚀 App Router 규칙:**
@@ -62,6 +65,7 @@ src/app/
 
 ```
 src/components/
+├── admin/              # 🔒 관리자 (목록 표, 복사 버튼, 로그인 폼)
 ├── ui/                 # 🎛️ 기본 UI 컴포넌트 (shadcn/ui)
 │   ├── button.tsx     # 버튼
 │   ├── card.tsx       # 카드
@@ -106,7 +110,8 @@ src/lib/
 │   ├── session.ts     # requireAdmin (server-only, 인증 전까지 항상 차단)
 │   ├── types.ts       # 링크 상태·목록 행 타입
 │   ├── link-state.ts  # 링크 상태 판정, 브라우저용 행 변환 (순수 함수)
-│   └── share-url.ts   # 기준 주소 검증, 공유 링크 생성
+│   ├── share-url.ts   # 기준 주소 검증, 공유 링크 생성
+│   └── fixtures.ts    # 미리보기용 가짜 데이터
 ├── pdf/               # 📥 견적서 PDF 생성 (서버 전용)
 │   ├── quote-document.tsx  # A4 문서 레이아웃 (@react-pdf/renderer)
 │   ├── filename.ts    # 다운로드 파일명·Content-Disposition(RFC 5987)

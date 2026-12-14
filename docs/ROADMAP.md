@@ -4,7 +4,7 @@
 
 **📅 최종 업데이트**: 2026-12-14
 **📄 문서 버전**: v2.1 (근거: `docs/PRD.md`(MVP), 사용자 고도화 요구사항 2건, `tasks/011`·`014`·`015`의 한계와 미확인 항목, 현재 `src/` 코드)
-**📊 진행 상황**: 2/8 Tasks 완료 (Task 016·017 완료, 오픈 이슈 A1~A9 결정 완료)
+**📊 진행 상황**: 3/8 Tasks 완료 (Task 016~018 완료, 오픈 이슈 A1~A9 결정 완료)
 **🔗 이전 로드맵**: MVP 로드맵(Task 001~015, 전체 완료)은 [`docs/roadmaps/ROADMAP_v1.md`](./roadmaps/ROADMAP_v1.md)
 
 ## 개요
@@ -277,7 +277,7 @@ A1~A9는 2026-12-14에 모두 아래 안으로 결정했습니다. 바꾸려면 
 
 ## 개발 단계
 
-### Phase 1: 관리자 골격 (차단 기본값)
+### Phase 1: 관리자 골격 (차단 기본값) ✅
 
 **목표**: 관리자 영역의 경로·레이아웃·헤더·타입·판정 규칙을 먼저 갖추되, 데이터 조회 코드는 넣지 않고 모든 관리자 요청을 차단하는 상태로 둡니다.
 **선결 이슈**: A7(Task 016), A4·A5·A6(Task 017)
@@ -316,12 +316,12 @@ A1~A9는 2026-12-14에 모두 아래 안으로 결정했습니다. 바꾸려면 
     - ✅ 행 변환 결과를 직렬화했을 때 `ready`가 아닌 행에 토큰 문자열이 없고, 어떤 행에도 Notion 페이지 ID가 없음
     - ✅ (Playwright MCP) 해당 없음: 화면 연결 전 순수 로직 Task라 E2E 대상이 없음을 작업 파일에 명시
 
-### Phase 2: UI (더미 데이터)
+### Phase 2: UI (더미 데이터) ✅
 
 **목표**: 실제 인증·Notion 연동 없이 관리자 레이아웃, 목록, 복사 동작, 로그인 화면을 완성합니다.
 **선결 이슈**: A4, A5, A6 (Task 017에서 결정 반영)
 
-- **Task 018: 관리자 레이아웃·견적서 목록·링크 복사·로그인 화면 UI 구현 (더미 데이터)**
+- **Task 018: 관리자 레이아웃·견적서 목록·링크 복사·로그인 화면 UI 구현 (더미 데이터)** ✅ - 완료 (2026-12-14). See: /tasks/018-admin-ui-fixtures.md
   - 관련 기능: F013(UI), F014, F015
   - 관리자 레이아웃: 상단 바(서비스명 + "관리자", 링크 기준 주소 표시 자리, 로그아웃 버튼 자리), 본문 폭은 목록 표에 맞게 넓게(`Container` 크기 결정). 인쇄 대상 아님
   - 목록 표(`src/components/admin/quote-list-table.tsx`): 견적번호, 클라이언트명, 상태(`QuoteStatusBadge` 재사용), 발행일·유효기간(`formatDate`), 만료(`ExpiredBadge` 재사용), 합계(`formatWon`), 링크(복사 버튼 또는 비활성 사유). 375px에서는 표만 가로 스크롤(공개 화면과 같은 방식)
@@ -332,13 +332,13 @@ A1~A9는 2026-12-14에 모두 아래 안으로 결정했습니다. 바꾸려면 
   - 더미 데이터(`src/lib/admin/fixtures.ts`): 7가지 링크 상태와 만료·비만료를 모두 담은 가짜 행(토큰은 가짜 값, 실제 Notion 데이터 미사용). 개발 서버 전용 `/admin/preview`에서만 렌더링하고 운영(`NODE_ENV=production`)에서는 `notFound()`
   - 완료 기준: 개발 서버 `/admin/preview`에서 모든 상태와 복사 성공·실패가 확인되고, 운영 빌드(`next start`)에서는 `/admin/preview`가 404이며 `pnpm check-all`, `pnpm build` 통과
   - 테스트 체크리스트
-    - (Vitest) 목록 표 렌더 결과(기존 `quote-document.test.tsx` 방식): 상태별 사유 문구, `ready` 행만 복사 버튼, 만료 배지, 합계 표기
-    - (Playwright MCP) 1280px·375px에서 표 표시, 375px에서 페이지 가로 넘침 없음, 다크 모드
-    - (Playwright MCP) 클립보드 권한을 준 상태에서 복사 → 클립보드 내용이 해당 행의 가짜 링크와 일치, 성공 토스트에 URL 없음
-    - (Playwright MCP) `navigator.clipboard.writeText`를 실패하도록 스텁 → 오류 토스트 + 링크가 선택된 대화상자 표시
-    - (Playwright MCP) 비활성 행은 버튼이 없거나 `disabled`이고 사유 글자가 보임, 키보드 Tab 이동으로 복사 버튼 도달·실행 가능
-    - (Playwright MCP) `next start`에서 `/admin/preview` 404, `/admin`은 여전히 로그인 화면으로 이동
-    - 콘솔 오류 0건, 콘솔에 링크 문자열 출력 없음
+    - ✅ (Vitest) 목록 표 렌더 결과(기존 `quote-document.test.tsx` 방식): 상태별 사유 문구, `ready` 행만 복사 버튼, 만료 배지, 합계 표기
+    - ✅ (Playwright MCP) 1280px·375px에서 표 표시, 375px에서 페이지 가로 넘침 없음, 다크 모드
+    - ✅ (Playwright MCP) 클립보드 권한을 준 상태에서 복사 → 클립보드 내용이 해당 행의 가짜 링크와 일치, 성공 토스트에 URL 없음
+    - ✅ (Playwright MCP) `navigator.clipboard.writeText`를 실패하도록 스텁 → 오류 토스트 + 링크가 선택된 대화상자 표시
+    - ✅ (Playwright MCP) 비활성 행은 버튼이 없거나 `disabled`이고 사유 글자가 보임, 키보드 Tab 이동으로 복사 버튼 도달·실행 가능
+    - ✅ (Playwright MCP) `next start`에서 `/admin/preview` 404, `/admin`은 여전히 로그인 화면으로 이동
+    - ✅ 콘솔 오류 0건, 콘솔에 링크 문자열 출력 없음
 
 ### Phase 3: 핵심 기능
 
