@@ -372,7 +372,7 @@ A1~A9는 2026-12-14에 모두 아래 안으로 결정했습니다. 바꾸려면 
     - ✅ (Playwright MCP) 다른 출처에서 로그인 Action을 POST하면 거부(Origin 검사)
     - ✅ (운영) 로그인 경로로 한도 이상 요청 시 429, `/quotes/` 기존 요청 제한과 안내 페이지 동작 유지
 
-- **Task 020: 견적서 목록 Notion 조회 및 링크 복사 실데이터 연동**
+- **Task 020: 견적서 목록 Notion 조회 및 링크 복사 실데이터 연동** - 진행 중 (로컬 완료 2026-12-14, 병합·배포 남음). See: /tasks/020-admin-quote-list.md
   - 관련 기능: F014, F015, F016
   - 선행: Task 019가 운영에서 검증되고 로그인 시도 제한이 켜져 있을 것. CSP(Task 022)는 이 배포의 선행 조건이 아님(A9 결정)
   - 조회(`src/lib/notion/queries.ts` 또는 `src/lib/admin/list-quotes.ts`, `server-only`): 견적서 DB 전체 + 견적항목 DB 전체를 페이지네이션으로 조회하고 relation으로 묶음(위 "Notion 호출 예산"). 캐시 지시어 없음. 기존 `runQuery`·`logNotionError` 재사용(필요 시 export)

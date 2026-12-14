@@ -56,6 +56,9 @@ export const adminEnvSchema = z.object({
     value => (value === '' ? undefined : value),
     z.coerce.number().int().min(10).max(28800).default(28800)
   ),
+  // 복사 링크의 기준 주소. 형식은 parseShareBaseUrl이 확인한다.
+  // 없거나 틀려도 로그인은 되고 복사만 막힌다.
+  QUOTE_LINK_BASE_URL: z.string().optional(),
 })
 
 export type AdminEnv = z.infer<typeof adminEnvSchema>

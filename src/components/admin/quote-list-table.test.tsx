@@ -50,6 +50,17 @@ describe('관리자 견적서 목록', () => {
     expect(html).toContain('링크 기준 주소 설정 필요')
   })
 
+  it('500건을 넘으면 경고를 보여 준다', () => {
+    const [row] = previewRows(FIXTURE_BASE_URL)
+    const rows = (length: number) => Array.from({ length }, () => row)
+    const warning = '500건을 넘었습니다'
+
+    expect(render(FIXTURE_BASE_URL, rows(500))).not.toContain(warning)
+    expect(
+      render(FIXTURE_BASE_URL, rows(501)).replaceAll('<!-- -->', '')
+    ).toContain(warning)
+  })
+
   it('빈 목록 안내를 보여 준다', () => {
     expect(render(FIXTURE_BASE_URL, [])).toContain('견적서가 없습니다')
   })

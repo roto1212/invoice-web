@@ -69,7 +69,7 @@ describe('로그인·로그아웃 Action', () => {
   })
 
   it('로그아웃은 접근 확인 뒤에 세션을 지운다', async () => {
-    await expect(logoutAdmin()).rejects.toThrow('redirect:/admin/login')
+    await expect(logoutAdmin()).resolves.toBeUndefined()
     expect(session.requireAdmin.mock.invocationCallOrder[0]).toBeLessThan(
       session.deleteAdminSession.mock.invocationCallOrder[0]
     )

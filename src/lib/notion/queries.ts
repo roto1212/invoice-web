@@ -36,6 +36,26 @@ async function runQuery<T>(
   }
 }
 
+// 관리자 목록용. 조건 없이 전체 페이지를 모은다. 응답은 호출하는 쪽에서 매핑한다.
+export async function queryAllQuotePages(): Promise<unknown[]> {
+  return runQuery('queryAllQuotePages', () =>
+    collectPaginatedAPI(getNotionClient().dataSources.query, {
+      data_source_id: getServerEnv().NOTION_QUOTES_DATA_SOURCE_ID,
+      page_size: 100,
+    })
+  )
+}
+
+// 견적서마다 조회하지 않고 항목 전체를 한 번에 모은다(N+1 방지).
+export async function queryAllItemPages(): Promise<unknown[]> {
+  return runQuery('queryAllItemPages', () =>
+    collectPaginatedAPI(getNotionClient().dataSources.query, {
+      data_source_id: getServerEnv().NOTION_QUOTE_ITEMS_DATA_SOURCE_ID,
+      page_size: 100,
+    })
+  )
+}
+
 // 토큰이 일치하고 공개 상태인 견적서만 조회한다. 없으면 null.
 export async function queryQuoteByToken(token: string): Promise<Quote | null> {
   return runQuery('queryQuoteByToken', async () => {

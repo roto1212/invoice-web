@@ -53,6 +53,6 @@ export async function loginAdmin(
 
 export async function logoutAdmin(): Promise<void> {
   await requireAdmin()
+  // 이동은 호출하는 쪽(LogoutButton)이 문서를 새로 불러오며 한다.
   await deleteAdminSession()
-  redirect('/admin/login')
 }

@@ -2,7 +2,7 @@ import { toAdminQuoteRows } from '@/lib/admin/link-state'
 import type { AdminQuoteSource } from '@/lib/admin/types'
 import type { Quote, QuoteItem } from '@/lib/quotes/types'
 
-// 개발 전용 미리보기(/admin/preview)의 가짜 데이터. 실제 Notion 데이터와 토큰을 넣지 않는다.
+// 목록 화면 테스트용 가짜 데이터. 실제 Notion 데이터와 토큰을 넣지 않는다.
 export const FIXTURE_BASE_URL = 'http://localhost:3000'
 const FIXTURE_NOW = new Date('2026-12-14T03:00:00Z')
 

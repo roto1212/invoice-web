@@ -194,3 +194,40 @@ export function mapQuoteItemPage(page: unknown): QuoteItem {
   if (!item.success) throw new NotionMappingError('quoteItem', item.error)
   return item.data
 }
+
+const itemQuoteRelationSchema = z.object({
+  properties: z.object({
+    견적서: z.object({
+      type: z.literal('relation'),
+      relation: z.array(relationRefSchema),
+    }),
+  }),
+})
+
+const quoteNumberPageSchema = z.object({
+  properties: z.object({ 견적번호: titleProperty }),
+})
+
+// 항목이 연결된 견적서 ID. 관리자 목록이 항목을 견적서별로 묶을 때 쓴다.
+export function readItemQuoteIds(page: unknown): string[] {
+  const parsed = itemQuoteRelationSchema.safeParse(page)
+  if (!parsed.success) {
+    throw new NotionMappingError('quoteItem', parsed.error)
+  }
+  return parsed.data.properties.견적서.relation.map(ref => ref.id)
+}
+
+// 관리자 목록용. 한 행이 깨져도 목록이 실패하지 않도록 읽을 수 있는 값만 돌려준다.
+export function readQuoteRowKeys(page: unknown): {
+  quoteNumber: string | null
+  token: string | null
+} {
+  const number = quoteNumberPageSchema.safeParse(page)
+  const token = shareTokenPageSchema.safeParse(page)
+  return {
+    quoteNumber: number.success
+      ? number.data.properties.견적번호 || null
+      : null,
+    token: token.success ? token.data.properties.공유토큰 : null,
+  }
+}
