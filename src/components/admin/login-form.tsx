@@ -1,9 +1,9 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
-import { useState } from 'react'
+import { startTransition, useActionState } from 'react'
 import { useForm } from 'react-hook-form'
-import { z } from 'zod'
+import { loginAdmin } from '@/app/admin/actions'
 import { Button } from '@/components/ui/button'
 import {
   Form,
@@ -14,21 +14,19 @@ import {
   FormMessage,
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
-
-const loginSchema = z.object({
-  password: z.string().min(1, '비밀번호를 입력해 주세요').max(200),
-})
+import { loginSchema, type LoginInput } from '@/lib/admin/login-schema'
 
 export function LoginForm() {
-  const [errorMessage, setErrorMessage] = useState<string | null>(null)
-  const form = useForm<z.infer<typeof loginSchema>>({
+  const [state, formAction, isPending] = useActionState(loginAdmin, null)
+  const form = useForm<LoginInput>({
     resolver: zodResolver(loginSchema),
     defaultValues: { password: '' },
   })
 
-  // 인증 Server Action은 Task 019에서 연결한다. 그 전에는 로그인되지 않는다.
-  function onSubmit() {
-    setErrorMessage('로그인할 수 없습니다')
+  function onSubmit(values: LoginInput) {
+    startTransition(() => formAction(values))
+    // 화면 전환 뒤에도 폼 상태가 남을 수 있어 비밀번호를 바로 지운다.
+    form.reset()
   }
 
   return (
@@ -57,13 +55,13 @@ export function LoginForm() {
             </FormItem>
           )}
         />
-        {errorMessage && (
+        {state && !isPending && (
           <p role="alert" className="text-destructive text-sm">
-            {errorMessage}
+            {state.error}
           </p>
         )}
-        <Button type="submit" className="w-full">
-          로그인
+        <Button type="submit" className="w-full" disabled={isPending}>
+          {isPending ? '확인 중' : '로그인'}
         </Button>
       </form>
     </Form>

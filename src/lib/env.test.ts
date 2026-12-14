@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { getServerEnv, parseServerEnv } from '@/lib/env'
+import { getServerEnv, parseAdminEnv, parseServerEnv } from '@/lib/env'
 
 // 테스트용 가짜 값. 실제 Notion 키나 ID를 쓰지 않는다.
 const validEnv = {
@@ -69,5 +69,32 @@ describe('getServerEnv', () => {
       vi.stubEnv(key, value)
     }
     expect(getServerEnv().NOTION_API_KEY).toBe('test-notion-key')
+  })
+})
+
+describe('parseAdminEnv', () => {
+  const adminEnv = {
+    ADMIN_PASSWORD_HASH: 'scrypt.32768.8.3.c2FsdA.aGFzaA',
+    ADMIN_SESSION_SECRET: 'a'.repeat(32),
+  }
+
+  it('만료 시간의 기본값은 8시간이다', () => {
+    expect(parseAdminEnv(adminEnv).ADMIN_SESSION_MAX_AGE_SECONDS).toBe(28800)
+  })
+
+  it.each([
+    ['ADMIN_PASSWORD_HASH', ''],
+    ['ADMIN_PASSWORD_HASH', 'plain-password-value'],
+    ['ADMIN_PASSWORD_HASH', 'scrypt$32768$8$3$salt$hash'],
+    ['ADMIN_SESSION_SECRET', 'short-secret-value'],
+    ['ADMIN_SESSION_MAX_AGE_SECONDS', '28801'],
+  ])('%s가 %j이면 키 이름만 담은 오류를 던진다', (key, value) => {
+    expect(() => parseAdminEnv({ ...adminEnv, [key]: value })).toThrow(
+      new Error(`관리자 환경변수가 올바르지 않습니다: ${key}`)
+    )
+  })
+
+  it('관리자 키가 없어도 공개 환경변수 검증은 성공한다', () => {
+    expect(() => parseServerEnv(validEnv)).not.toThrow()
   })
 })

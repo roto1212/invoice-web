@@ -24,15 +24,16 @@
 
 ### 계획된 라우트 (ROADMAP 기준)
 
-| 경로                  | 파일                                            | 비고                                     |
-| --------------------- | ----------------------------------------------- | ---------------------------------------- |
-| `/`                   | `src/app/(public)/page.tsx`                     | 정적 안내 페이지                         |
-| `/quotes/[token]`     | `src/app/(public)/quotes/[token]/page.tsx`      | noindex, Suspense 스트리밍               |
-| 접근 불가             | `src/app/(public)/quotes/[token]/not-found.tsx` | `notFound()`로 처리                      |
-| `/quotes/[token]/pdf` | `src/app/(public)/quotes/[token]/pdf/route.ts`  | Node 런타임, `Cache-Control: no-store`   |
-| `/admin/login`        | `src/app/admin/login/page.tsx`                  | noindex                                  |
-| `/admin`              | `src/app/admin/(console)/page.tsx`              | `requireAdmin()` 통과 뒤에만 데이터 조회 |
-| `/admin/preview`      | `src/app/admin/(console)/preview/page.tsx`      | 개발 전용, 운영에서 404                  |
+| 경로                  | 파일                                            | 비고                                         |
+| --------------------- | ----------------------------------------------- | -------------------------------------------- |
+| `/`                   | `src/app/(public)/page.tsx`                     | 정적 안내 페이지                             |
+| `/quotes/[token]`     | `src/app/(public)/quotes/[token]/page.tsx`      | noindex, Suspense 스트리밍                   |
+| 접근 불가             | `src/app/(public)/quotes/[token]/not-found.tsx` | `notFound()`로 처리                          |
+| `/quotes/[token]/pdf` | `src/app/(public)/quotes/[token]/pdf/route.ts`  | Node 런타임, `Cache-Control: no-store`       |
+| `/admin/login`        | `src/app/admin/login/page.tsx`                  | noindex                                      |
+| `/admin`              | `src/app/admin/(console)/page.tsx`              | `requireAdmin()` 통과 뒤에만 데이터 조회     |
+| `/admin/preview`      | `src/app/admin/(console)/preview/page.tsx`      | 개발 전용, 운영에서 404                      |
+| (모든 경로)           | `src/proxy.ts`                                  | `/admin` 밖의 POST 등 거부. 인가는 하지 않음 |
 
 ## 코드 표준
 

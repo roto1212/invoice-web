@@ -28,6 +28,8 @@ invoice-web/
 ### src/app/ - App Router 페이지
 
 ```
+src/proxy.ts                # 🚧 /admin 밖의 POST 등을 405로 거부
+
 src/app/
 ├── layout.tsx              # 🎨 루트 레이아웃 (html/body/테마/토스트, 전역 metadata)
 ├── not-found.tsx           # 🚫 없는 주소의 404 (공개 헤더/푸터 포함)
@@ -46,6 +48,7 @@ src/app/
 │               └── route.test.ts
 └── admin/                  # 🔒 관리자 (noindex)
     ├── layout.tsx          # 🧱 관리자 틀 (세션을 읽지 않음)
+    ├── actions.ts          # ⚙️ 로그인·로그아웃 Server Action
     ├── login/page.tsx      # 🔑 로그인 (/admin/login)
     └── (console)/          # 🗂️ 로그인 뒤 화면
         ├── layout.tsx      # 🧱 상단 바
@@ -107,7 +110,10 @@ src/lib/
 ├── company.ts         # 🏢 회사(발행처) 정보 상수
 ├── format.ts          # 💱 원화·수량·날짜 표시 형식 (화면·PDF 공용)
 ├── admin/             # 🔒 관리자 로직
-│   ├── session.ts     # requireAdmin (server-only, 인증 전까지 항상 차단)
+│   ├── session.ts     # 세션 쿠키, requireAdmin (server-only)
+│   ├── session-token.ts # 서명 토큰 발급·검증 (jose)
+│   ├── password.ts    # scrypt 비밀번호 확인
+│   ├── login-schema.ts # 로그인 입력 스키마
 │   ├── types.ts       # 링크 상태·목록 행 타입
 │   ├── link-state.ts  # 링크 상태 판정, 브라우저용 행 변환 (순수 함수)
 │   ├── share-url.ts   # 기준 주소 검증, 공유 링크 생성

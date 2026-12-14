@@ -1,3 +1,4 @@
+import { logoutAdmin } from '@/app/admin/actions'
 import { Container } from '@/components/layout/container'
 import { Button } from '@/components/ui/button'
 
@@ -13,10 +14,11 @@ export default function ConsoleLayout({
         <Container>
           <div className="flex h-16 items-center justify-between gap-4">
             <span className="text-xl font-bold">견적서 뷰어 관리자</span>
-            {/* 로그아웃은 Task 019에서 연결한다 */}
-            <Button type="button" variant="ghost" size="sm" disabled>
-              로그아웃
-            </Button>
+            <form action={logoutAdmin}>
+              <Button type="submit" variant="ghost" size="sm">
+                로그아웃
+              </Button>
+            </form>
           </div>
         </Container>
       </header>

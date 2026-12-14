@@ -43,3 +43,34 @@ export function getServerEnv(): ServerEnv {
   cached ??= parseServerEnv(process.env)
   return cached
 }
+
+// 관리자 환경변수. 공개 화면이 이 값들 때문에 실패하지 않도록 serverEnvSchema와 분리한다.
+export const adminEnvSchema = z.object({
+  // scripts/hash-admin-password.mjs의 출력. .env 치환을 피하려고 `$`를 쓰지 않는다.
+  ADMIN_PASSWORD_HASH: z
+    .string()
+    .regex(/^scrypt\.\d+\.\d+\.\d+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/),
+  ADMIN_SESSION_SECRET: z.string().min(32),
+  // 세션의 절대 만료(초). 기본 8시간이며 더 길게는 설정할 수 없다.
+  ADMIN_SESSION_MAX_AGE_SECONDS: z.preprocess(
+    value => (value === '' ? undefined : value),
+    z.coerce.number().int().min(10).max(28800).default(28800)
+  ),
+})
+
+export type AdminEnv = z.infer<typeof adminEnvSchema>
+
+export function parseAdminEnv(
+  source: Record<string, string | undefined>
+): AdminEnv {
+  const result = adminEnvSchema.safeParse(source)
+  if (!result.success) {
+    const keys = [...new Set(result.error.issues.map(i => i.path.join('.')))]
+    throw new Error(`관리자 환경변수가 올바르지 않습니다: ${keys.join(', ')}`)
+  }
+  return result.data
+}
+
+export function getAdminEnv(): AdminEnv {
+  return parseAdminEnv(process.env)
+}

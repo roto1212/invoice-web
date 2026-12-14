@@ -345,7 +345,7 @@ A1~A9는 2026-12-14에 모두 아래 안으로 결정했습니다. 바꾸려면 
 **목표**: 인증을 먼저 완성해 운영에서 검증한 뒤, 같은 경계 안에서 실제 Notion 목록과 링크 복사를 연결하고 통합 테스트합니다.
 **선결 이슈**: A1, A2, A3(Task 019), A8(Task 020) (모두 결정 완료)
 
-- **Task 019: 관리자 인증 구현 (로그인·세션·로그아웃·시도 제한)**
+- **Task 019: 관리자 인증 구현 (로그인·세션·로그아웃·시도 제한)** - 진행 중 (로컬 완료 2026-12-14, 운영 검증 남음). See: /tasks/019-admin-auth.md
   - 관련 기능: F013, F016
   - 환경변수: `src/lib/env.ts`에 관리자 전용 스키마와 `getAdminEnv()`를 **별도로** 추가(예: `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET` 32바이트 이상, `ADMIN_SESSION_MAX_AGE_SECONDS` 선택). 없거나 틀리면 관리자 로그인만 실패하고 공개 경로는 영향 없음. 오류 메시지에는 키 이름만. `NEXT_PUBLIC_` 금지. `.env.example`에 키 이름만 추가
   - 비밀번호 확인(`src/lib/admin/password.ts`, `server-only`): A1 결정에 따라 `crypto.scrypt` + `timingSafeEqual`. 해시 생성 스크립트(`scripts/hash-admin-password.*`)는 입력을 표준 입력으로 받고 기록·출력하지 않음(해시만 출력)
