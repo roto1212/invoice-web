@@ -48,7 +48,7 @@
 - [x] 올바른 비밀번호로만 `/admin` 진입, 만료·변조·다른 비밀값 쿠키는 로그인 화면
 - [x] 관리자 키가 없어도 공개 경로 정상, 로그인은 실패
 - [x] `pnpm check-all`, `pnpm build`, `scripts/smoke-test.sh` 통과
-- [ ] 운영에서 로그인 성공과 로그인 시도 429 확인, `/quotes/` 제한 유지
+- [x] 운영에서 로그인 성공과 로그인 시도 429 확인, `/quotes/` 제한 유지
 
 ## 구현 단계
 
@@ -56,7 +56,7 @@
 - [x] 2단계: 비밀번호·세션 토큰 모듈 (테스트 먼저), 해시 스크립트
 - [x] 3단계: `requireAdmin()`, Server Action, 로그인·로그아웃 UI
 - [x] 4단계: 로컬 E2E (테스트용 값은 프로세스 환경변수로 주입)
-- [ ] 5단계: 문서, 운영 배포·검증 (사용자 승인 후)
+- [x] 5단계: 문서, 운영 배포·검증 (사용자 승인 후)
 
 ## 테스트 체크리스트
 
@@ -70,13 +70,16 @@
 - [x] Playwright MCP: 짧은 만료 값으로 만료 후 차단
 - [x] Playwright MCP: 로그아웃 후 뒤로 가기·새로고침에 내용 없음
 - [x] Playwright MCP: 다른 Origin의 Action POST 거부
-- [ ] 운영: 429 (다른 경로로 보낸 Action POST 포함), `/quotes/` 제한 유지
+- [x] 운영: 429 (다른 경로로 보낸 Action POST 포함), `/quotes/` 제한 유지
 
 ## 변경 사항 요약
 
-- 2026-12-14 로컬 구현·검증 완료. **운영 배포와 검증은 남아 있음**
+- 2026-12-14 완료(로컬 구현·검증, 운영 검증)
 - `jose` 6.2.19 추가(`pnpm audit --prod` 취약점 없음)
 - 우회 확인: `/`, `/quotes/…`, 없는 주소로 POST해도 로그인 Action이 실행됐음. 설계와 달리 `src/proxy.ts`를 도입해 `/admin` 밖의 GET·HEAD·OPTIONS 이외 요청을 405로 거부. Firewall 규칙은 `/admin` 경로에 걸어야 함
 - 만료 판정에서 시각을 읽기 전에 `connection()` 호출(없으면 서버 로그에 `new Date()` 프리렌더 오류)
 - 로컬 확인: `pnpm check-all`(235개), `pnpm build`, 스모크 19항목, Playwright MCP(로그인·실패·쿠키 속성·변조·만료·로그아웃·뒤로 가기), 다른 Origin 거부, 서버 로그에 비밀값 0건
-- 미확인: 운영 로그인, Firewall OR 조건 설정과 429, main 푸시 시 자동 배포 여부, Preview 환경변수
+- 운영 확인: 로그인(사용자 확인), `/admin/preview` 404, `POST /` 405. 관리자 환경변수는 Production에만 Sensitive로 등록
+- Firewall: 기존 `/quotes/` 규칙에 `/admin`(Starts with)을 OR로 추가(IP당 60초 60회, 두 경로 합산). `/admin/login`과 `/quotes/` 모두 429 확인, `/`는 200
+- main 푸시는 Production에 자동 배포됨
+- 연동된 Vercel 도구는 Firewall 수정 권한이 없어(403) 대시보드에서 적용

@@ -4,7 +4,7 @@
 
 **📅 최종 업데이트**: 2026-12-14
 **📄 문서 버전**: v2.1 (근거: `docs/PRD.md`(MVP), 사용자 고도화 요구사항 2건, `tasks/011`·`014`·`015`의 한계와 미확인 항목, 현재 `src/` 코드)
-**📊 진행 상황**: 3/8 Tasks 완료 (Task 016~018 완료, 오픈 이슈 A1~A9 결정 완료)
+**📊 진행 상황**: 4/8 Tasks 완료 (Task 016~019 완료, 오픈 이슈 A1~A9 결정 완료)
 **🔗 이전 로드맵**: MVP 로드맵(Task 001~015, 전체 완료)은 [`docs/roadmaps/ROADMAP_v1.md`](./roadmaps/ROADMAP_v1.md)
 
 ## 개요
@@ -345,7 +345,7 @@ A1~A9는 2026-12-14에 모두 아래 안으로 결정했습니다. 바꾸려면 
 **목표**: 인증을 먼저 완성해 운영에서 검증한 뒤, 같은 경계 안에서 실제 Notion 목록과 링크 복사를 연결하고 통합 테스트합니다.
 **선결 이슈**: A1, A2, A3(Task 019), A8(Task 020) (모두 결정 완료)
 
-- **Task 019: 관리자 인증 구현 (로그인·세션·로그아웃·시도 제한)** - 진행 중 (로컬 완료 2026-12-14, 운영 검증 남음). See: /tasks/019-admin-auth.md
+- **Task 019: 관리자 인증 구현 (로그인·세션·로그아웃·시도 제한)** ✅ - 완료 (2026-12-14). See: /tasks/019-admin-auth.md
   - 관련 기능: F013, F016
   - 환경변수: `src/lib/env.ts`에 관리자 전용 스키마와 `getAdminEnv()`를 **별도로** 추가(예: `ADMIN_PASSWORD_HASH`, `ADMIN_SESSION_SECRET` 32바이트 이상, `ADMIN_SESSION_MAX_AGE_SECONDS` 선택). 없거나 틀리면 관리자 로그인만 실패하고 공개 경로는 영향 없음. 오류 메시지에는 키 이름만. `NEXT_PUBLIC_` 금지. `.env.example`에 키 이름만 추가
   - 비밀번호 확인(`src/lib/admin/password.ts`, `server-only`): A1 결정에 따라 `crypto.scrypt` + `timingSafeEqual`. 해시 생성 스크립트(`scripts/hash-admin-password.*`)는 입력을 표준 입력으로 받고 기록·출력하지 않음(해시만 출력)
@@ -360,17 +360,17 @@ A1~A9는 2026-12-14에 모두 아래 안으로 결정했습니다. 바꾸려면 
   - 의존성: `jose` 추가 전 사용자에게 버전·사유 고지, 추가 후 `pnpm audit --prod`
   - 완료 기준: 올바른 비밀번호로만 `/admin`에 들어가고, 만료·변조·다른 비밀값의 쿠키는 모두 로그인 화면으로 이동하며, 운영에서 로그인 경로 요청 제한(429)이 확인되고 `pnpm check-all`, `pnpm build` 통과
   - 테스트 체크리스트
-    - (Vitest) 비밀번호: 정답 통과, 오답·빈 값·해시 형식 오류 거부, 해시 형식 오류는 예외가 아니라 거부로 수렴
-    - (Vitest) 세션: 발급 직후 유효, 만료 시각 경과(가짜 시계) 거부, 서명 변조·다른 비밀값·알고리즘 `none` 거부, 페이로드에 비밀값 없음
-    - (Vitest) 관리자 환경변수: 없음·짧은 비밀값·`$` 포함 해시 처리 규칙, 오류 메시지에 값 없음, 관리자 키가 없어도 `getServerEnv()`는 성공
-    - (Vitest) 로그인 Action: 성공·실패 응답 형태 동일, 실패 로그에 입력값 없음(`console` 스파이)
-    - (Playwright MCP) 로그인 성공 → `/admin`, 쿠키 속성(HttpOnly, Secure, SameSite=Strict, Path=/, 만료) 확인
-    - (Playwright MCP) 틀린 비밀번호 → 일반화 문구, 응답 시간이 고정 지연 이상
-    - (Playwright MCP) 쿠키 없음·임의 값·변조 쿠키로 `/admin` → 로그인 화면, 목록 영역 없음
-    - (Playwright MCP) 짧은 만료(테스트용 환경변수)로 로그인 → 만료 후 새로고침 시 로그인 화면
-    - (Playwright MCP) 로그아웃 → 로그인 화면, 뒤로 가기·새로고침으로 `/admin` 내용이 다시 보이지 않음
-    - (Playwright MCP) 다른 출처에서 로그인 Action을 POST하면 거부(Origin 검사)
-    - (운영) 로그인 경로로 한도 이상 요청 시 429, `/quotes/` 기존 요청 제한과 안내 페이지 동작 유지
+    - ✅ (Vitest) 비밀번호: 정답 통과, 오답·빈 값·해시 형식 오류 거부, 해시 형식 오류는 예외가 아니라 거부로 수렴
+    - ✅ (Vitest) 세션: 발급 직후 유효, 만료 시각 경과(가짜 시계) 거부, 서명 변조·다른 비밀값·알고리즘 `none` 거부, 페이로드에 비밀값 없음
+    - ✅ (Vitest) 관리자 환경변수: 없음·짧은 비밀값·`$` 포함 해시 처리 규칙, 오류 메시지에 값 없음, 관리자 키가 없어도 `getServerEnv()`는 성공
+    - ✅ (Vitest) 로그인 Action: 성공·실패 응답 형태 동일, 실패 로그에 입력값 없음(`console` 스파이)
+    - ✅ (Playwright MCP) 로그인 성공 → `/admin`, 쿠키 속성(HttpOnly, Secure, SameSite=Strict, Path=/, 만료) 확인
+    - ✅ (Playwright MCP) 틀린 비밀번호 → 일반화 문구, 응답 시간이 고정 지연 이상
+    - ✅ (Playwright MCP) 쿠키 없음·임의 값·변조 쿠키로 `/admin` → 로그인 화면, 목록 영역 없음
+    - ✅ (Playwright MCP) 짧은 만료(테스트용 환경변수)로 로그인 → 만료 후 새로고침 시 로그인 화면
+    - ✅ (Playwright MCP) 로그아웃 → 로그인 화면, 뒤로 가기·새로고침으로 `/admin` 내용이 다시 보이지 않음
+    - ✅ (Playwright MCP) 다른 출처에서 로그인 Action을 POST하면 거부(Origin 검사)
+    - ✅ (운영) 로그인 경로로 한도 이상 요청 시 429, `/quotes/` 기존 요청 제한과 안내 페이지 동작 유지
 
 - **Task 020: 견적서 목록 Notion 조회 및 링크 복사 실데이터 연동**
   - 관련 기능: F014, F015, F016
