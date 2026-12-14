@@ -102,6 +102,11 @@ src/lib/
 ├── env.ts             # 🔧 서버 전용 환경변수 검증 (server-only, getServerEnv)
 ├── company.ts         # 🏢 회사(발행처) 정보 상수
 ├── format.ts          # 💱 원화·수량·날짜 표시 형식 (화면·PDF 공용)
+├── admin/             # 🔒 관리자 로직
+│   ├── session.ts     # requireAdmin (server-only, 인증 전까지 항상 차단)
+│   ├── types.ts       # 링크 상태·목록 행 타입
+│   ├── link-state.ts  # 링크 상태 판정, 브라우저용 행 변환 (순수 함수)
+│   └── share-url.ts   # 기준 주소 검증, 공유 링크 생성
 ├── pdf/               # 📥 견적서 PDF 생성 (서버 전용)
 │   ├── quote-document.tsx  # A4 문서 레이아웃 (@react-pdf/renderer)
 │   ├── filename.ts    # 다운로드 파일명·Content-Disposition(RFC 5987)
